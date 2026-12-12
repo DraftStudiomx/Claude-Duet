@@ -1,0 +1,8 @@
+# Solo se publica lo que hay dentro de samples/ (ver vercel.json).
+# Esto evita que se suba a Vercel lo que no debe ser público.
+.claude
+marca
+briefs
+plantillas
+CLAUDE.md
+samples/README.md
