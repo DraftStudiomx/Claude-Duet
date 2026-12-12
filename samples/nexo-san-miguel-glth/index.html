@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#C8102E">
+  <title>Boletos · BNI Nexo San Miguel (sample)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23C8102E'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='13' text-anchor='middle' fill='white'%3EBNI%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#app">Saltar al contenido</a>
+
+  <div class="samplebar" role="note">
+    <p><strong>Sample</strong> <span class="samplebar__more">· El pago es de prueba, no se cobra nada.</span> <span class="samplebar__key"><mark class="ph">Amarillo</mark> = dato por confirmar</span></p>
+    <button type="button" class="samplebar__btn" data-open-tour>Recorrido</button>
+  </div>
+
+  <header class="site-header">
+    <a href="#/" class="lockup" aria-label="BNI Nexo San Miguel, inicio">
+      <svg class="lockup__mark" viewBox="120 165 885 366" aria-hidden="true"><use href="#bni"/></svg>
+      <span class="lockup__name">Nexo San Miguel</span>
+    </a>
+    <a href="#/comprar" class="btn btn--small btn--red" data-hide-on="comprar pago listo">Comprar boletos</a>
+  </header>
+
+  <main id="app" tabindex="-1">
+    <!-- Landing: vive en el HTML para que se vea aunque falle el JS. Las demás vistas las pinta app.js. -->
+    <div data-view="inicio">
+      <section class="hero" aria-labelledby="hero-t">
+        <div class="hero__inner">
+          <div class="hero__copy">
+            <p class="hero__kicker"><mark class="ph">[Nombre del evento]</mark></p>
+            <h1 id="hero-t" class="display hero__title">Una tarde para hacer negocios en San Miguel.</h1>
+            <dl class="hero__facts">
+              <div><dt>Cuándo</dt><dd><mark class="ph">[Fecha]</mark>, <mark class="ph">[hora]</mark></dd></div>
+              <div><dt>Dónde</dt><dd><mark class="ph">[Lugar]</mark>, San Miguel de Allende</dd></div>
+              <div><dt>Boleto</dt><dd><mark class="ph">$500 MXN</mark> <span class="note">precio de ejemplo</span></dd></div>
+            </dl>
+            <div class="hero__cta">
+              <a href="#/comprar" class="btn btn--white">Comprar boletos</a>
+              <a href="#detalles" class="btn btn--ghost-light">Ver detalles</a>
+            </div>
+          </div>
+          <div class="hero__ticket" aria-hidden="true">
+            <div class="ticket ticket--hero">
+              <div class="ticket__top">
+                <span class="ticket__brand"><svg viewBox="120 165 885 366"><use href="#bni"/></svg><span>Nexo San Miguel</span></span>
+                <span class="ticket__adm">Admite 1</span>
+              </div>
+              <p class="ticket__event display">Evento BNI<br>San Miguel de Allende</p>
+              <div class="ticket__row">
+                <div><span class="ticket__label">Asistente</span><span class="ticket__value">Tu nombre aquí</span></div>
+                <div><span class="ticket__label">Código</span><span class="ticket__value mono">NXSM-01</span></div>
+              </div>
+              <div class="ticket__tear"></div>
+              <div class="ticket__qr" data-qr="NXSM-MUESTRA"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section why" aria-labelledby="why-t">
+        <div class="wrap split">
+          <h2 id="why-t" class="display h2">Para qué venir</h2>
+          <div class="prose">
+            <p class="lead">Un evento abierto para conocer a los empresarios de Nexo San Miguel y de otros capítulos, presentar tu negocio y salir con contactos que te pueden recomendar.</p>
+            <p>Puedes venir si eres miembro de BNI o si te invitó alguien de un capítulo. <mark class="ph">[Descripción del evento: qué se celebra o de qué se trata]</mark></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section details" id="detalles" aria-labelledby="det-t">
+        <div class="wrap">
+          <h2 id="det-t" class="display h2">Los detalles</h2>
+          <dl class="facts">
+            <div class="facts__item">
+              <dt>Fecha y hora</dt>
+              <dd><mark class="ph">[Día, fecha]</mark><br>de <mark class="ph">[hora]</mark> a <mark class="ph">[hora]</mark></dd>
+            </div>
+            <div class="facts__item">
+              <dt>Lugar</dt>
+              <dd><mark class="ph">[Nombre del lugar]</mark><br><mark class="ph">[Dirección]</mark>, San Miguel de Allende, Gto.<br><span class="link-disabled">Abrir en Google Maps</span></dd>
+            </div>
+            <div class="facts__item">
+              <dt>Qué incluye</dt>
+              <dd><mark class="ph">[Por ejemplo: bebidas, cena, estacionamiento]</mark></dd>
+            </div>
+            <div class="facts__item">
+              <dt>Cómo vestir</dt>
+              <dd><mark class="ph">[Código de vestimenta]</mark></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section program" aria-labelledby="prog-t">
+        <div class="wrap split">
+          <div>
+            <h2 id="prog-t" class="display h2">Programa</h2>
+            <p class="muted">Horario de ejemplo. Se ajusta con el programa real.</p>
+          </div>
+          <ol class="timeline">
+            <li><time><mark class="ph">[hora]</mark></time><span>Registro en la entrada con tu QR</span></li>
+            <li><time><mark class="ph">[hora]</mark></time><span>Bienvenida de Nexo San Miguel</span></li>
+            <li><time><mark class="ph">[hora]</mark></time><span>Dinámica de networking por mesas</span></li>
+            <li><time><mark class="ph">[hora]</mark></time><span><mark class="ph">[Cena, reconocimientos u otra actividad]</mark></span></li>
+            <li><time><mark class="ph">[hora]</mark></time><span>Cierre</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section how" aria-labelledby="how-t">
+        <div class="wrap">
+          <h2 id="how-t" class="display h2">Cómo funciona tu boleto</h2>
+          <ol class="steps">
+            <li><span class="steps__n">1</span><div><h3>Compras en línea</h3><p>Uno o varios boletos, con el nombre de cada asistente. Pagas con tarjeta o en OXXO.</p></div></li>
+            <li><span class="steps__n">2</span><div><h3>Te llega por correo</h3><p>Cada boleto trae su propio código QR. Si compraste para otros, también les llega el suyo.</p></div></li>
+            <li><span class="steps__n">3</span><div><h3>Lo enseñas en la entrada</h3><p>Escaneamos el QR desde tu celular o impreso. Cada código entra una sola vez.</p></div></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section faq" aria-labelledby="faq-t">
+        <div class="wrap split">
+          <h2 id="faq-t" class="display h2">Preguntas frecuentes</h2>
+          <div class="faq__list">
+            <details><summary>¿Puedo comprar para otras personas?</summary><p>Sí, hasta 10 boletos por compra. Te pedimos el nombre de cada asistente para que cada boleto sea de alguien.</p></details>
+            <details><summary>¿Cómo puedo pagar?</summary><p>Con tarjeta de crédito o débito, o en efectivo en OXXO con una ficha que vence en 24 horas. OXXO se acepta hasta <mark class="ph">[fecha límite]</mark>.</p></details>
+            <details><summary>¿Y si alguien ya no puede ir?</summary><p>Desde "Mis boletos" cambias el nombre del asistente y el boleto le llega a la nueva persona. <mark class="ph">[Política de reembolso]</mark></p></details>
+            <details><summary>¿Dan factura?</summary><p><mark class="ph">[Por confirmar]</mark></p></details>
+            <details><summary>¿A quién le pregunto?</summary><p><mark class="ph">[Nombre y WhatsApp del contacto]</mark></p></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="band-t">
+        <div class="wrap band__inner">
+          <h2 id="band-t" class="display h2">¿Nos vemos en San Miguel?</h2>
+          <a href="#/comprar" class="btn btn--white">Comprar boletos</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <span class="lockup lockup--small">
+        <svg class="lockup__mark" viewBox="120 165 885 366" aria-hidden="true"><use href="#bni"/></svg>
+        <span class="lockup__name">Nexo San Miguel</span>
+      </span>
+      <p>Contacto: <mark class="ph">[correo o WhatsApp]</mark> · <span class="link-disabled">Aviso de privacidad</span></p>
+    </div>
+  </footer>
+
+  <dialog class="tour" id="tour" aria-labelledby="tour-t">
+    <form method="dialog" class="tour__inner">
+      <h2 id="tour-t" class="tour__title">Recorrido del sample</h2>
+      <p class="muted">Cada pantalla abre con datos de ejemplo si todavía no haces una compra.</p>
+      <ol class="tour__list">
+        <li><a href="#/">Landing del evento</a></li>
+        <li><a href="#/comprar">Formulario de compra</a></li>
+        <li><a href="#/pago">Pago (de prueba)</a></li>
+        <li><a href="#/listo">Confirmación</a></li>
+        <li><a href="#/correo">Correo con los boletos</a></li>
+        <li><a href="#/pedido">Mis boletos</a></li>
+        <li><a href="#/boleto/1">Boleto con QR</a></li>
+      </ol>
+      <div class="tour__foot">
+        <button type="button" class="btn btn--small btn--line" data-reset>Empezar de cero</button>
+        <button class="btn btn--small btn--red" value="close">Cerrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="bni" fill="currentColor">
+        <path fill-rule="evenodd" d="M125 170H330C400 170 430 212 430 263C430 300 410 326 375 338C420 351 448 386 448 430C448 487 408 526 330 526H125ZM233 251V309H290C310 309 322 297 322 280C322 263 310 251 290 251ZM233 386V446H300C325 446 338 432 338 416C338 400 325 386 300 386Z"/>
+        <path d="M486 170H596L737 350V170H845V526H745L594 333V526H486Z"/>
+        <path d="M891 170H1000L891 279Z"/>
+        <path d="M1000 212V526H891V321Z"/>
+      </g>
+    </defs>
+  </svg>
+
+  <footer class="ds-credit" style="padding:24px 16px;text-align:center;font:400 12px/1.4 'Geist',system-ui,sans-serif;opacity:.6">
+    <a href="https://draftstudio.mx" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px">
+      <svg viewBox="0 0 120 120" width="16" height="16" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="6" stroke-linecap="square">
+          <path d="M14 30V14H30"/><path d="M90 14H106V30"/><path d="M106 90V106H90"/><path d="M30 106H14V90"/>
+        </g>
+        <path d="M38 35H65C77.7 35 88 45.3 88 58V62C88 74.7 77.7 85 65 85H38V35Z" stroke="currentColor" stroke-width="6"/>
+      </svg>
+      Propuesta de diseño por Draft Studio
+    </a>
+  </footer>
+
+  <script src="assets/qrcode.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
