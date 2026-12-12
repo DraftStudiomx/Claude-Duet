@@ -100,11 +100,11 @@
       <input class="input" id="${id}" name="${id}" type="${type}" value="${esc(value)}" ${optional ? "" : "required"} ${error ? `aria-invalid="true" aria-describedby="${id}-e"` : ""} ${attrs}>
       ${error ? `<p class="error" id="${id}-e">${esc(error)}</p>` : ""}
     </div>`;
-  const memberPicker = ({ name, value, error, legend }) => `
+  const memberPicker = ({ name, value, error, legend, labels = ["Soy miembro", "No soy miembro"] }) => `
     <fieldset class="choice"${error ? " data-invalid" : ""}>
       <legend>${legend}<span class="req" aria-hidden="true">*</span></legend>
       <div class="options">
-        ${[["miembro", "Soy miembro"], ["invitado", "No soy miembro"]]
+        ${[["miembro", labels[0]], ["invitado", labels[1]]]
           .map(([v, l]) => `<label class="option"><input type="radio" name="${name}" value="${v}" ${value === v ? "checked" : ""}><span>${l}</span></label>`)
           .join("")}
       </div>
@@ -193,7 +193,7 @@
                   <div class="attendee__head"><span class="attendee__n">Boleto ${guestStart + i}</span><span class="attendee__tag">Le llega su boleto si pones su correo</span></div>
                   ${field({ id: `g${i}-name`, label: "Nombre completo", value: g.name, error: errors[`g${i}-name`] })}
                   ${field({ id: `g${i}-email`, label: "Correo", type: "email", value: g.email, error: errors[`g${i}-email`], optional: true, attrs: 'inputmode="email"' })}
-                  ${memberPicker({ name: `g${i}-member`, value: g.member, error: errors[`g${i}-member`], legend: "¿Es miembro de BNI?" })}
+                  ${memberPicker({ name: `g${i}-member`, value: g.member, error: errors[`g${i}-member`], legend: "¿Es miembro de BNI?", labels: ["Es miembro", "No es miembro"] })}
                   ${g.member === "miembro" ? field({ id: `g${i}-chapter`, label: "¿De qué capítulo?", value: g.chapter, error: errors[`g${i}-chapter`] }) : ""}
                 </div>`).join("")}
             </section>` : ""}
@@ -208,6 +208,14 @@
           <aside class="panel summary" aria-label="Resumen de la compra">${summaryHtml(d)}</aside>
         </form>
       </div>`;
+  };
+
+  const clearError = (input) => {
+    const box = input.closest("[data-invalid]");
+    if (!box) return;
+    box.removeAttribute("data-invalid");
+    input.removeAttribute("aria-invalid");
+    box.querySelector(".error")?.remove();
   };
 
   const bindBuy = (root) => {
@@ -238,7 +246,8 @@
         save();
         return rerender("attends");
       }
-      if (t.id === "privacy") { d.privacy = t.checked; delete errors.privacy; save(); return; }
+      if (t.id === "privacy") { d.privacy = t.checked; delete errors.privacy; clearError(t); save(); return; }
+      if (errors[t.id]) { delete errors[t.id]; clearError(t); }
       if (who === "b") {
         d.buyer[key] = key === "phone" ? formatPhone(t.value) : t.value;
         if (key === "phone" && t.value !== d.buyer.phone) t.value = d.buyer.phone;

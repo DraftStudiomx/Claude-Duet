@@ -44,7 +44,8 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 p { margin: 0; text-wrap: pretty; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 .hero :focus-visible, .band :focus-visible { outline-color: #fff; }
-main:focus { outline: none; }
+main:focus, [tabindex="-1"]:focus { outline: none; }
+[hidden] { display: none !important; }
 
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 12px; top: 12px; z-index: var(--z-toast); background: #fff; padding: 10px 14px; border-radius: 8px; }
