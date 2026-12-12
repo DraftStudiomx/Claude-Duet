@@ -1,0 +1,47 @@
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   DRAFT STUDIO — Paleta de color
+   v2.0 · Cobalto · 2026.05
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+:root {
+  /* ━━━ Roles primarios ━━━ */
+  --ds-ink:        #0E0E12;   /* fondos y tipografía oscura */
+  --ds-paper:      #F1EEE5;   /* fondo predeterminado */
+  --ds-graphite:   #6B6B72;   /* texto de apoyo y líneas */
+  --ds-cobalto:    #2B41E5;   /* acento único · ≤ 5% superficie */
+
+  /* ━━━ Escala neutra extendida ━━━ */
+  --ds-paper-100:  #F1EEE5;
+  --ds-paper-200:  #E4E0D3;
+  --ds-graph-300:  #B9B5A8;
+  --ds-graph-500:  #6B6B72;
+  --ds-ink-700:    #3A3A40;
+  --ds-ink-900:    #0E0E12;
+
+  /* ━━━ Líneas / reglas ━━━ */
+  --ds-rule:       #DAD6CB;
+
+  /* ━━━ Estados (heredan del Cobalto) ━━━ */
+  --ds-success:    #1F8A5B;
+  --ds-warning:    #B8860B;
+  --ds-error:      #C53030;
+}
+
+/* ━━━ Atajos semánticos ━━━ */
+:root {
+  --color-bg:        var(--ds-paper);
+  --color-bg-alt:    var(--ds-paper-200);
+  --color-fg:        var(--ds-ink);
+  --color-fg-muted:  var(--ds-graphite);
+  --color-accent:    var(--ds-cobalto);
+  --color-border:    var(--ds-rule);
+}
+
+/* ━━━ Tema oscuro · invierte ink/paper ━━━ */
+[data-theme="dark"] {
+  --color-bg:        var(--ds-ink);
+  --color-bg-alt:    var(--ds-ink-700);
+  --color-fg:        var(--ds-paper);
+  --color-fg-muted:  var(--ds-graph-300);
+  --color-border:    var(--ds-ink-700);
+}

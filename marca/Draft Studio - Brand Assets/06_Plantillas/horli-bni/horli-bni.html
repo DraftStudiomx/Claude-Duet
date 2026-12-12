@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Draft Studio — Hoja HORLI · BNI Metamorfosis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ── Design tokens ── */
+    :root {
+      --ink:       #0E0E12;
+      --paper:     #F1EEE5;
+      --graphite:  #6B6B72;
+      --cobalto:   #2B41E5;
+      --rule:      #DAD6CB;
+      --paper-200: #E4E0D3;
+      --ink-700:   #3A3A40;
+
+      --font-display: "Geist", system-ui, sans-serif;
+      --font-mono:    "Geist Mono", ui-monospace, monospace;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-display);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 11pt;
+      line-height: 1.55;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ── Page ── */
+    .page {
+      width: 216mm;
+      min-height: 279mm;
+      margin: 0 auto 24px;
+      padding: 18mm 20mm 16mm;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      page-break-after: always;
+    }
+    .page:last-child { page-break-after: auto; margin-bottom: 0; }
+
+    /* ── Header ── */
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-mark {
+      width: 16px;
+      height: 16px;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .logo-mark::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 10px; height: 10px;
+      border: 1.5px solid var(--cobalto);
+    }
+    .logo-mark::after {
+      content: '';
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 10px; height: 10px;
+      background: var(--cobalto);
+    }
+    .logo-text {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 14pt;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .header-meta {
+      text-align: right;
+    }
+    .header-meta .chapter {
+      font-family: var(--font-mono);
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--graphite);
+    }
+    .header-meta .chapter span {
+      color: var(--cobalto);
+    }
+
+    /* ── Page title ── */
+    .page-title {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 22pt;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 22px;
+      line-height: 1.1;
+    }
+
+    /* ── Section label ── */
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 7pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--graphite);
+      margin-bottom: 10px;
+      margin-top: 18px;
+    }
+
+    /* ── Field rows ── */
+    .fields-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 32px;
+    }
+    .field {
+      padding: 7px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .field-label {
+      font-family: var(--font-mono);
+      font-size: 6.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--graphite);
+      margin-bottom: 2px;
+    }
+    .field-value {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 10.5pt;
+      color: var(--ink);
+    }
+    .field.full { grid-column: 1 / -1; }
+
+    /* ── Highlight value (propuesta de valor) ── */
+    .field-value.accent {
+      font-weight: 500;
+      font-size: 11pt;
+      color: var(--ink);
+      font-style: italic;
+    }
+
+    /* ── Inline tags ── */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 7pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-700);
+      background: var(--paper-200);
+      padding: 2px 7px;
+      border: 1px solid var(--rule);
+    }
+
+    /* ── Divider ── */
+    .divider {
+      height: 1px;
+      background: var(--rule);
+      margin: 16px 0;
+    }
+    .divider.heavy {
+      height: 1.5px;
+      background: var(--ink);
+    }
+
+    /* ── Long text field ── */
+    .text-field {
+      padding: 8px 0 10px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 2px;
+    }
+    .text-field .field-label { margin-bottom: 4px; }
+    .text-field .field-value {
+      font-size: 10pt;
+      line-height: 1.5;
+    }
+
+    /* ── Footer ── */
+    .doc-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-contact {
+      font-family: var(--font-mono);
+      font-size: 7pt;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--graphite);
+    }
+    .footer-page {
+      font-family: var(--font-mono);
+      font-size: 7pt;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--rule);
+    }
+
+    /* ════════════════════════════════════
+       PAGE 2 — HORLI CARDS
+    ════════════════════════════════════ */
+    .horli-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      flex: 1;
+    }
+    .horli-card {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 0 20px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: start;
+    }
+    .horli-card:first-child { border-top: 1px solid var(--rule); }
+
+    .horli-initial-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-top: 2px;
+    }
+    .horli-letter {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 30pt;
+      letter-spacing: -0.04em;
+      color: var(--cobalto);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .horli-category {
+      font-family: var(--font-mono);
+      font-size: 6.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--graphite);
+      line-height: 1.2;
+    }
+
+    .horli-items {
+      padding-top: 4px;
+    }
+    .horli-item {
+      font-family: var(--font-display);
+      font-size: 10.5pt;
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 1px 0;
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+    }
+    .horli-item::before {
+      content: '—';
+      font-family: var(--font-mono);
+      font-size: 8pt;
+      color: var(--rule);
+      flex-shrink: 0;
+      position: relative;
+      top: 0;
+    }
+
+    /* ════════════════════════════════════
+       PAGE 3 — ESFERA DE CONTACTOS
+    ════════════════════════════════════ */
+    .esfera-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      flex: 1;
+    }
+    .esfera-list {
+      border-top: 1px solid var(--rule);
+    }
+    .esfera-item {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .esfera-num {
+      font-family: var(--font-mono);
+      font-size: 7pt;
+      color: var(--graphite);
+      letter-spacing: 0.04em;
+      width: 16px;
+      flex-shrink: 0;
+    }
+    .esfera-name {
+      font-family: var(--font-display);
+      font-size: 10pt;
+      color: var(--ink);
+    }
+
+    .top3-box {
+      border-left: 3px solid var(--cobalto);
+      padding: 16px 16px 16px 18px;
+      background: var(--paper-200);
+      margin-top: 0;
+    }
+    .top3-title {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 12pt;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .top3-item {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .top3-item:last-of-type { border-bottom: none; }
+    .top3-num {
+      font-family: var(--font-mono);
+      font-size: 8pt;
+      color: var(--cobalto);
+      font-weight: 500;
+      width: 18px;
+      flex-shrink: 0;
+    }
+    .top3-name {
+      font-family: var(--font-display);
+      font-size: 10.5pt;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .top3-note {
+      font-family: var(--font-mono);
+      font-size: 6.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--graphite);
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      line-height: 1.6;
+    }
+
+    .esfera-description {
+      margin-top: 20px;
+      padding: 14px;
+      border: 1px solid var(--rule);
+      grid-column: 1 / -1;
+    }
+    .esfera-description p {
+      font-family: var(--font-display);
+      font-size: 9pt;
+      color: var(--graphite);
+      line-height: 1.6;
+    }
+
+    /* ════════════════════════════════════
+       PAGE 4 — CLIENTES
+    ════════════════════════════════════ */
+    .clientes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      flex: 1;
+    }
+    .clientes-list {
+      border-top: 1px solid var(--rule);
+    }
+    .cliente-item {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .cliente-num {
+      font-family: var(--font-mono);
+      font-size: 7pt;
+      color: var(--graphite);
+      width: 18px;
+      flex-shrink: 0;
+    }
+    .cliente-name {
+      font-family: var(--font-display);
+      font-size: 10pt;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .cliente-type {
+      font-family: var(--font-display);
+      font-size: 9pt;
+      color: var(--graphite);
+    }
+
+    .insight-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .insight-box {
+      border: 1px solid var(--rule);
+      padding: 14px 16px;
+    }
+    .insight-box-title {
+      font-family: var(--font-mono);
+      font-size: 7pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cobalto);
+      margin-bottom: 10px;
+    }
+    .insight-item {
+      font-family: var(--font-display);
+      font-size: 9.5pt;
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      gap: 8px;
+    }
+    .insight-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .insight-item strong {
+      font-weight: 500;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .clientes-note {
+      grid-column: 1 / -1;
+      padding: 12px 14px;
+      border: 1px solid var(--rule);
+      margin-top: 4px;
+    }
+    .clientes-note p {
+      font-family: var(--font-display);
+      font-size: 8.5pt;
+      color: var(--graphite);
+      line-height: 1.6;
+    }
+
+    /* ── Print ── */
+    @page {
+      size: letter;
+      margin: 0;
+    }
+    @media print {
+      body { background: var(--paper); }
+      .page {
+        width: 100%;
+        margin: 0;
+        padding: 18mm 20mm 16mm;
+        page-break-after: always;
+        min-height: 100vh;
+      }
+      .page:last-child { page-break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     PAGE 1 — FICHA BIOGRÁFICA
+═══════════════════════════════════════════ -->
+<div class="page">
+
+  <header class="doc-header">
+    <div class="logo">
+      <div class="logo-mark"></div>
+      <span class="logo-text">Draft Studio</span>
+    </div>
+    <div class="header-meta">
+      <div class="chapter">BNI <span>·</span> Capítulo Metamorfosis</div>
+      <div class="chapter" style="margin-top:2px; color: var(--graphite);">1 a 1 · Ficha Biográfica</div>
+    </div>
+  </header>
+
+  <h1 class="page-title">Ficha<br>Biográfica</h1>
+
+  <!-- Datos profesionales -->
+  <div class="section-label">Datos profesionales</div>
+
+  <div class="fields-grid">
+    <div class="field full">
+      <div class="field-label">Nombre completo</div>
+      <div class="field-value">Lopez Lazaro Sergio Eduardo</div>
+    </div>
+    <div class="field">
+      <div class="field-label">Nombre del negocio</div>
+      <div class="field-value" style="font-weight:500;">Draft Studio</div>
+    </div>
+    <div class="field">
+      <div class="field-label">Ubicación</div>
+      <div class="field-value">León, Gto. · 100% Online</div>
+    </div>
+    <div class="field">
+      <div class="field-label">Profesión</div>
+      <div class="field-value">Desarrollador Web &amp; Diseñador Digital</div>
+    </div>
+    <div class="field">
+      <div class="field-label">Años en el negocio</div>
+      <div class="field-value">2 años</div>
+    </div>
+    <div class="field">
+      <div class="field-label">Trabajos anteriores</div>
+      <div class="field-value">QA Tester</div>
+    </div>
+  </div>
+
+  <!-- Propuesta de valor -->
+  <div class="divider"></div>
+  <div class="section-label">Propuesta de valor</div>
+  <div class="field" style="border-bottom: 2px solid var(--ink);">
+    <div class="field-label">En una oración</div>
+    <div class="field-value accent">"Convierto ideas en marcas y productos digitales que venden."</div>
+  </div>
+  <div class="field">
+    <div class="field-label">Proyecto del que más orgulloso estás</div>
+    <div class="field-value" style="color: var(--rule);">____________________________________</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Información personal -->
+  <div class="section-label">Información personal</div>
+  <div class="fields-grid">
+    <div class="field">
+      <div class="field-label">Pareja</div>
+      <div class="field-value">Soltero</div>
+    </div>
+    <div class="field">
+      <div class="field-label">Hijos</div>
+      <div class="field-value">Sin hijos</div>
+    </div>
+    <div class="field">
+      <div class="field-label">Mascotas</div>
+      <div class="field-value">Un perro mestizo</div>
+    </div>
+    <div class="field">
+      <div class="field-label">Ciudad de residencia</div>
+      <div class="field-value">León, Gto. · 24 años</div>
+    </div>
+    <div class="field full">
+      <div class="field-label">Pasatiempos</div>
+      <div class="tags">
+        <span class="tag">Raquetbol</span>
+        <span class="tag">Montaña</span>
+        <span class="tag">Ambientes sociales</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Preguntas de profundidad -->
+  <div class="text-field">
+    <div class="field-label">Una experiencia enriquecedora en mi vida</div>
+    <div class="field-value">Estudié la preparatoria en otra ciudad, de manera completamente independiente, durante 2 años.</div>
+  </div>
+  <div class="text-field">
+    <div class="field-label">Metas</div>
+    <div class="field-value">Posicionar Draft Studio como referente en diseño digital. Competir en un mundial de raquetbol. Relacionarme en todo medio.</div>
+  </div>
+  <div class="text-field">
+    <div class="field-label">Algo que nadie sabe sobre mí</div>
+    <div class="field-value">Estudié la carrera de Física con la meta de ser investigador.</div>
+  </div>
+  <div class="text-field" style="border-bottom: none;">
+    <div class="field-label">La clave de mi éxito</div>
+    <div class="field-value">Rodearme de un entorno enriquecedor y nunca dejar de aprender.</div>
+  </div>
+
+  <footer class="doc-footer">
+    <div class="footer-contact">hey@draftstudio.mx · draftstudio.mx</div>
+    <div class="footer-page">01 / 04</div>
+  </footer>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE 2 — HOJA DE TRABAJO HORLI
+═══════════════════════════════════════════ -->
+<div class="page">
+
+  <header class="doc-header">
+    <div class="logo">
+      <div class="logo-mark"></div>
+      <span class="logo-text">Draft Studio</span>
+    </div>
+    <div class="header-meta">
+      <div class="chapter">BNI <span>·</span> Capítulo Metamorfosis</div>
+      <div class="chapter" style="margin-top:2px; color: var(--graphite);">1 a 1 · Hoja HORLI</div>
+    </div>
+  </header>
+
+  <h1 class="page-title">Hoja de<br>Trabajo HORLI</h1>
+
+  <div class="horli-list">
+
+    <div class="horli-card">
+      <div class="horli-initial-col">
+        <div class="horli-letter">H</div>
+        <div class="horli-category">Habili-<br>dades</div>
+      </div>
+      <div class="horli-items">
+        <div class="horli-item">Resiliencia</div>
+        <div class="horli-item">Escucha y comprensión activa</div>
+        <div class="horli-item">Construcción de relaciones de confianza</div>
+        <div class="horli-item">Visión de crecimiento</div>
+      </div>
+    </div>
+
+    <div class="horli-card">
+      <div class="horli-initial-col">
+        <div class="horli-letter">O</div>
+        <div class="horli-category">Obje-<br>tivos</div>
+      </div>
+      <div class="horli-items">
+        <div class="horli-item">Posicionar Draft Studio como referente en diseño digital</div>
+        <div class="horli-item">Competir en un mundial de raquetbol</div>
+        <div class="horli-item">Relacionarme en todo medio</div>
+      </div>
+    </div>
+
+    <div class="horli-card">
+      <div class="horli-initial-col">
+        <div class="horli-letter">R</div>
+        <div class="horli-category">Redes</div>
+      </div>
+      <div class="horli-items">
+        <div class="horli-item">Club Deportivo Punto Verde</div>
+        <div class="horli-item">Estudios de foto, marca y medios</div>
+        <div class="horli-item">Jóvenes profesionales de distintas especialidades</div>
+        <div class="horli-item">PyMEs fuera de BNI</div>
+      </div>
+    </div>
+
+    <div class="horli-card">
+      <div class="horli-initial-col">
+        <div class="horli-letter">L</div>
+        <div class="horli-category">Logros</div>
+      </div>
+      <div class="horli-items">
+        <div class="horli-item">Independencia desde corta edad</div>
+        <div class="horli-item">Gestión de proyectos para empresas globales</div>
+        <div class="horli-item">Comunicación en 4 idiomas</div>
+        <div class="horli-item">Olimpiadas nacionales representando Guanajuato</div>
+      </div>
+    </div>
+
+    <div class="horli-card">
+      <div class="horli-initial-col">
+        <div class="horli-letter">I</div>
+        <div class="horli-category">Inte-<br>reses</div>
+      </div>
+      <div class="horli-items">
+        <div class="horli-item">Conocer nuevas personas y formas de pensar</div>
+        <div class="horli-item">Viajes</div>
+        <div class="horli-item">Deporte</div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="doc-footer">
+    <div class="footer-contact">hey@draftstudio.mx · draftstudio.mx</div>
+    <div class="footer-page">02 / 04</div>
+  </footer>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE 3 — ESFERA DE CONTACTOS
+═══════════════════════════════════════════ -->
+<div class="page">
+
+  <header class="doc-header">
+    <div class="logo">
+      <div class="logo-mark"></div>
+      <span class="logo-text">Draft Studio</span>
+    </div>
+    <div class="header-meta">
+      <div class="chapter">BNI <span>·</span> Capítulo Metamorfosis</div>
+      <div class="chapter" style="margin-top:2px; color: var(--graphite);">1 a 1 · Esfera de Contactos</div>
+    </div>
+  </header>
+
+  <h1 class="page-title">Esfera de<br>Contactos</h1>
+
+  <div class="esfera-grid">
+
+    <div>
+      <div class="section-label">Mi red completa — 9 perfiles</div>
+      <div class="esfera-list">
+        <div class="esfera-item">
+          <span class="esfera-num">01</span>
+          <span class="esfera-name">Fotógrafos y videógrafos</span>
+        </div>
+        <div class="esfera-item">
+          <span class="esfera-num">02</span>
+          <span class="esfera-name">Agencias de marketing</span>
+        </div>
+        <div class="esfera-item">
+          <span class="esfera-num">03</span>
+          <span class="esfera-name">Estudios de branding</span>
+        </div>
+        <div class="esfera-item">
+          <span class="esfera-num">04</span>
+          <span class="esfera-name">Productoras audiovisuales</span>
+        </div>
+        <div class="esfera-item">
+          <span class="esfera-num">05</span>
+          <span class="esfera-name">Artistas o managers</span>
+        </div>
+        <div class="esfera-item">
+          <span class="esfera-num">06</span>
+          <span class="esfera-name">Empresas sin marca</span>
+        </div>
+        <div class="esfera-item">
+          <span class="esfera-num">07</span>
+          <span class="esfera-name">Restaurantes</span>
+        </div>
+        <div class="esfera-item">
+          <span class="esfera-num">08</span>
+          <span class="esfera-name">Coworkings</span>
+        </div>
+        <div class="esfera-item">
+          <span class="esfera-num">09</span>
+          <span class="esfera-name">Editoriales</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Prioridad de referidos</div>
+      <div class="top3-box">
+        <div class="top3-title">Top 3 de mi<br>Esfera de Contactos</div>
+        <div class="top3-item">
+          <span class="top3-num">01</span>
+          <span class="top3-name">Agencias de marketing</span>
+        </div>
+        <div class="top3-item">
+          <span class="top3-num">02</span>
+          <span class="top3-name">Fotógrafos y videógrafos</span>
+        </div>
+        <div class="top3-item">
+          <span class="top3-num">03</span>
+          <span class="top3-name">Estudios de branding</span>
+        </div>
+        <div class="top3-note">
+          Me comprometo a ayudarte a llenar<br>tu esfera invitando perfiles de tu Top 3.
+        </div>
+      </div>
+    </div>
+
+    <div class="esfera-description">
+      <p>Una esfera de contactos está formada por negocios o profesiones que son fuente natural de referencias mutuas — relacionados con tu tipo de empresa sin ser competencia directa. Tienen una relación simbiótica en la que se apoyan e impulsan mutuamente.</p>
+    </div>
+
+  </div>
+
+  <footer class="doc-footer">
+    <div class="footer-contact">hey@draftstudio.mx · draftstudio.mx</div>
+    <div class="footer-page">03 / 04</div>
+  </footer>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE 4 — ÚLTIMOS 10 CLIENTES
+═══════════════════════════════════════════ -->
+<div class="page">
+
+  <header class="doc-header">
+    <div class="logo">
+      <div class="logo-mark"></div>
+      <span class="logo-text">Draft Studio</span>
+    </div>
+    <div class="header-meta">
+      <div class="chapter">BNI <span>·</span> Capítulo Metamorfosis</div>
+      <div class="chapter" style="margin-top:2px; color: var(--graphite);">1 a 1 · Últimos 10 Clientes</div>
+    </div>
+  </header>
+
+  <h1 class="page-title">Últimos<br>10 Clientes</h1>
+
+  <div class="clientes-grid">
+
+    <div>
+      <div class="section-label">Historial reciente</div>
+      <div class="clientes-list">
+        <div class="cliente-item">
+          <span class="cliente-num">01</span>
+          <div>
+            <span class="cliente-name">CL4N</span>
+            <span class="cliente-type"> — Casa Productora</span>
+          </div>
+        </div>
+        <div class="cliente-item">
+          <span class="cliente-num">02</span>
+          <div>
+            <span class="cliente-name">Estudios Nacionales</span>
+            <span class="cliente-type"> — Fotografía</span>
+          </div>
+        </div>
+        <div class="cliente-item">
+          <span class="cliente-num">03</span>
+          <div>
+            <span class="cliente-name">Plan B</span>
+            <span class="cliente-type"> — Asociación</span>
+          </div>
+        </div>
+        <div class="cliente-item">
+          <span class="cliente-num">04</span>
+          <div>
+            <span class="cliente-name">Taco León</span>
+            <span class="cliente-type"> — Buffetes</span>
+          </div>
+        </div>
+        <div class="cliente-item">
+          <span class="cliente-num">05</span>
+          <div>
+            <span class="cliente-name">Oakwise</span>
+            <span class="cliente-type"> — Estrategia Digital</span>
+          </div>
+        </div>
+        <div class="cliente-item">
+          <span class="cliente-num">06</span>
+          <div>
+            <span class="cliente-name">Skylights</span>
+            <span class="cliente-type"> — Show de Drones</span>
+          </div>
+        </div>
+        <div class="cliente-item">
+          <span class="cliente-num">07</span>
+          <div>
+            <span class="cliente-name">The Junglow</span>
+            <span class="cliente-type"> — E-commerce</span>
+          </div>
+        </div>
+        <div class="cliente-item">
+          <span class="cliente-num">08</span>
+          <div>
+            <span class="cliente-name">Aqua Car</span>
+            <span class="cliente-type"> — Detallado Autos</span>
+          </div>
+        </div>
+        <div class="cliente-item">
+          <span class="cliente-num">09</span>
+          <div>
+            <span class="cliente-name">Avangrid</span>
+            <span class="cliente-type"> — Electricidad y Gas</span>
+          </div>
+        </div>
+        <div class="cliente-item">
+          <span class="cliente-num">10</span>
+          <div>
+            <span class="cliente-name">Volkswagen</span>
+            <span class="cliente-type"> — Fabricantes Auto</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight-col">
+      <div class="section-label">Inteligencia de clientes</div>
+
+      <div class="insight-box">
+        <div class="insight-box-title">Notas sobre mis clientes</div>
+        <div class="insight-item">
+          <div>Clientes con visión clara del diseño diferenciador que buscan</div>
+        </div>
+        <div class="insight-item">
+          <div>Comprometidos con su presencia digital</div>
+        </div>
+        <div class="insight-item" style="border-bottom:none; padding-bottom:0;">
+          <div style="color:var(--graphite); font-size:9pt;">¿Cómo llegaron? — Referido / Red directa<br>¿Ticket promedio? — PyME con visión de marca</div>
+        </div>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-box-title">Notas sobre mis referencias</div>
+        <div class="insight-item">
+          <strong>Fuente:</strong>
+          <span>Negocios con identidad de marca activa</span>
+        </div>
+        <div class="insight-item">
+          <strong>Buena ref.:</strong>
+          <span>Empresas en crecimiento con apertura creativa</span>
+        </div>
+        <div class="insight-item">
+          <strong>Mala ref.:</strong>
+          <span>Empresas sin apertura al diseño o sin presupuesto definido</span>
+        </div>
+      </div>
+
+      <div class="insight-box" style="border-left: 3px solid var(--cobalto); padding-left: 15px;">
+        <div class="insight-box-title">¿Cómo referirme bien?</div>
+        <div class="insight-item" style="font-size:9.5pt; border:none; padding:0;">
+          Di: <em>"Tengo a alguien que convierte tu idea en una marca o web profesional."</em>
+        </div>
+      </div>
+    </div>
+
+    <div class="clientes-note">
+      <p>La mejor referencia es una empresa que ya tiene claro que necesita diferenciarse visualmente, está en crecimiento y tiene presupuesto para invertir en diseño. Si conoces a alguien así, ¡esa es mi referencia ideal!</p>
+    </div>
+
+  </div>
+
+  <footer class="doc-footer">
+    <div class="footer-contact">hey@draftstudio.mx · draftstudio.mx</div>
+    <div class="footer-page">04 / 04</div>
+  </footer>
+</div>
+
+</body>
+</html>

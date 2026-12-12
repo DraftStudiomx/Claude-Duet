@@ -1,0 +1,144 @@
+{
+  "draftstudio": {
+    "color": {
+      "ink": {
+        "value": "#0E0E12",
+        "type": "color"
+      },
+      "paper": {
+        "value": "#F1EEE5",
+        "type": "color"
+      },
+      "graphite": {
+        "value": "#6B6B72",
+        "type": "color"
+      },
+      "cobalto": {
+        "value": "#2B41E5",
+        "type": "color"
+      },
+      "paper-100": {
+        "value": "#F1EEE5",
+        "type": "color"
+      },
+      "paper-200": {
+        "value": "#E4E0D3",
+        "type": "color"
+      },
+      "graph-300": {
+        "value": "#B9B5A8",
+        "type": "color"
+      },
+      "graph-500": {
+        "value": "#6B6B72",
+        "type": "color"
+      },
+      "ink-700": {
+        "value": "#3A3A40",
+        "type": "color"
+      },
+      "ink-900": {
+        "value": "#0E0E12",
+        "type": "color"
+      },
+      "rule": {
+        "value": "#DAD6CB",
+        "type": "color"
+      },
+      "success": {
+        "value": "#1F8A5B",
+        "type": "color"
+      },
+      "warning": {
+        "value": "#B8860B",
+        "type": "color"
+      },
+      "error": {
+        "value": "#C53030",
+        "type": "color"
+      }
+    },
+    "fontFamily": {
+      "display": {
+        "value": "Geist",
+        "type": "fontFamilies"
+      },
+      "body": {
+        "value": "Geist",
+        "type": "fontFamilies"
+      },
+      "mono": {
+        "value": "Geist Mono",
+        "type": "fontFamilies"
+      }
+    },
+    "fontSize": {
+      "h1": {
+        "value": "64px",
+        "type": "fontSizes"
+      },
+      "h2": {
+        "value": "44px",
+        "type": "fontSizes"
+      },
+      "h3": {
+        "value": "28px",
+        "type": "fontSizes"
+      },
+      "h4": {
+        "value": "20px",
+        "type": "fontSizes"
+      },
+      "body-l": {
+        "value": "18px",
+        "type": "fontSizes"
+      },
+      "body": {
+        "value": "16px",
+        "type": "fontSizes"
+      },
+      "small": {
+        "value": "14px",
+        "type": "fontSizes"
+      },
+      "caption": {
+        "value": "12px",
+        "type": "fontSizes"
+      }
+    },
+    "lineHeight": {
+      "h1": {
+        "value": "68px",
+        "type": "lineHeights"
+      },
+      "h2": {
+        "value": "48px",
+        "type": "lineHeights"
+      },
+      "h3": {
+        "value": "34px",
+        "type": "lineHeights"
+      },
+      "h4": {
+        "value": "26px",
+        "type": "lineHeights"
+      },
+      "body-l": {
+        "value": "28px",
+        "type": "lineHeights"
+      },
+      "body": {
+        "value": "24px",
+        "type": "lineHeights"
+      },
+      "small": {
+        "value": "20px",
+        "type": "lineHeights"
+      },
+      "caption": {
+        "value": "16px",
+        "type": "lineHeights"
+      }
+    }
+  }
+}

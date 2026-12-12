@@ -1,0 +1,45 @@
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   DRAFT STUDIO — Tipografía
+   Snippet listo para pegar dentro del <head> de tu HTML
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* — Opción A: Google Fonts CDN — */
+/*
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+  rel="stylesheet"
+>
+*/
+
+/* — Opción B: @import en tu CSS — */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');
+
+
+/* ━━━ Variables CSS de tipografía ━━━ */
+:root {
+  --font-display: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body:    "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono:    "Geist Mono", ui-monospace, "JetBrains Mono", "Fira Code", monospace;
+}
+
+
+/* ━━━ Escala tipográfica · base 16 px · ratio 1.250 ━━━ */
+.t-h1      { font: 500 64px/68px var(--font-display); letter-spacing: -0.035em; }
+.t-h2      { font: 500 44px/48px var(--font-display); letter-spacing: -0.025em; }
+.t-h3      { font: 500 28px/34px var(--font-display); letter-spacing: -0.015em; }
+.t-h4      { font: 500 20px/26px var(--font-display); }
+.t-body-l  { font: 400 18px/28px var(--font-body); }
+.t-body    { font: 400 16px/24px var(--font-body); }
+.t-small   { font: 400 14px/20px var(--font-body); }
+.t-caption { font: 400 12px/16px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.t-mono    { font: 400 11px/16px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+
+
+/* ━━━ Reglas operativas ━━━
+   · Pesos permitidos:  Geist 300/400/500/600/700  |  Geist Mono 400/500
+   · Display + Body:    Geist (única familia humanista)
+   · Etiquetas técnicas: Geist Mono, MAYÚSCULAS, tracking +0.06–0.08 em
+   · NUNCA: Inter, Roboto, Arial, Helvetica (a menos de fallback puro)
+*/

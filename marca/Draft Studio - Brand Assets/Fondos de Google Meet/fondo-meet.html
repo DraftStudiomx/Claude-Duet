@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Draft Studio — Fondo Google Meet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="meet.css" />
+</head>
+<body>
+
+<div class="stage" id="stage">
+  <div class="grid"></div>
+
+  <!-- registro superior izquierda -->
+  <div class="reg">
+    <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+      <circle cx="17" cy="17" r="11" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M17 1V8M17 26V33M1 17H8M26 17H33" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="17" cy="17" r="1.6" fill="var(--cobalto)"/>
+    </svg>
+    <span class="mono">FIG·01 — FONDO / 16:9</span>
+  </div>
+
+  <!-- marcas de esquina -->
+  <span class="cmark tl"></span>
+  <span class="cmark tr"></span>
+  <span class="cmark bl"></span>
+  <span class="cmark br"></span>
+
+  <!-- cabecera mono superior -->
+  <div class="topstrip">
+    <span class="mono">DRAFT · STUDIO</span>
+    <span class="mono">———</span>
+    <span class="mono">ES <i>LA</i> PÁGINA WEB</span>
+    <span class="mono">———</span>
+    <span class="mono">v2.0 · COBALTO</span>
+  </div>
+
+  <!-- meta superior derecha -->
+  <div class="meta-tr">
+    <span class="mono">DS · 001</span>
+    <span class="mono">LEÓN · GTO · MX</span>
+    <span class="mono">2026 / ESPAÑOL</span>
+  </div>
+
+  <!-- medida borde izquierdo -->
+  <div class="measure">
+    <div class="measure__line"></div>
+    <span class="mono">1080 PX — 16:9</span>
+  </div>
+
+  <!-- watermark D (solo v-mark) -->
+  <div class="watermark" aria-hidden="true">
+    <svg viewBox="0 0 220 220" fill="none">
+      <path d="M14 44V14H44" stroke="currentColor" stroke-width="3"/>
+      <path d="M176 14H206V44" stroke="currentColor" stroke-width="3"/>
+      <path d="M206 176V206H176" stroke="currentColor" stroke-width="3"/>
+      <path d="M44 206H14V176" stroke="currentColor" stroke-width="3"/>
+      <path d="M58 58H112C133.539 58 151 75.4609 151 97V123C151 144.539 133.539 162 112 162H58V58Z" stroke="currentColor" stroke-width="3.4"/>
+    </svg>
+  </div>
+
+  <!-- bloque de marca abajo izquierda -->
+  <div class="brand">
+    <div class="brand__lockup">
+      <svg viewBox="0 0 360 90" fill="none" aria-label="Draft Studio">
+        <path d="M10 22V10H22" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M70 10H82V22" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M82 68V80H70" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M22 80H10V68" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M28 25H45.5C55.165 25 63 32.835 63 42.5V47.5C63 57.165 55.165 65 45.5 65H28V25Z" stroke="currentColor" stroke-width="2.6"/>
+        <text x="105" y="58" font-family="Geist" font-weight="500" font-size="36" letter-spacing="-1.4" fill="currentColor">Draft Studio</text>
+      </svg>
+    </div>
+    <div class="brand__tag">
+      <span class="rl"></span>
+      <span class="mono">ESTUDIO DIGITAL · GLOBAL</span>
+    </div>
+  </div>
+
+  <!-- meta inferior derecha -->
+  <div class="meta-br">
+    <b>draftstudio.mx</b>
+    <span class="mono">hey@draftstudio.mx</span>
+  </div>
+</div>
+
+<script>
+  // Variante por hash: #paper (default) · #ink · #mark
+  function applyVariant(){
+    var v = (location.hash || '#paper').replace('#','');
+    var s = document.getElementById('stage');
+    s.classList.remove('v-ink','v-mark');
+    if(v === 'ink')  s.classList.add('v-ink');
+    if(v === 'mark') s.classList.add('v-mark');
+  }
+  window.addEventListener('hashchange', applyVariant);
+  applyVariant();
+</script>
+</body>
+</html>

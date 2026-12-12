@@ -1,0 +1,44 @@
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// DRAFT STUDIO — Paleta de color (SCSS)
+// v2.0 · Cobalto · 2026.05
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+// Roles primarios
+$ds-ink:        #0E0E12;
+$ds-paper:      #F1EEE5;
+$ds-graphite:   #6B6B72;
+$ds-cobalto:    #2B41E5;
+
+// Escala neutra extendida
+$ds-paper-100:  #F1EEE5;
+$ds-paper-200:  #E4E0D3;
+$ds-graph-300:  #B9B5A8;
+$ds-graph-500:  #6B6B72;
+$ds-ink-700:    #3A3A40;
+$ds-ink-900:    #0E0E12;
+
+// Reglas
+$ds-rule:       #DAD6CB;
+
+// Estados
+$ds-success:    #1F8A5B;
+$ds-warning:    #B8860B;
+$ds-error:      #C53030;
+
+// Map para iteración
+$ds-palette: (
+  "ink":        $ds-ink,
+  "paper":      $ds-paper,
+  "graphite":   $ds-graphite,
+  "cobalto":    $ds-cobalto,
+  "rule":       $ds-rule,
+);
+
+$ds-neutrals: (
+  "paper-100":  $ds-paper-100,
+  "paper-200":  $ds-paper-200,
+  "graph-300":  $ds-graph-300,
+  "graph-500":  $ds-graph-500,
+  "ink-700":    $ds-ink-700,
+  "ink-900":    $ds-ink-900,
+);

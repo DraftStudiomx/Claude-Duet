@@ -1,0 +1,78 @@
+{
+  "$schema": "https://design-tokens.org/draft-spec",
+  "color": {
+    "primary": {
+      "ink": {
+        "value": "#0E0E12",
+        "type": "color",
+        "description": "Fondos y tipografía oscura"
+      },
+      "paper": {
+        "value": "#F1EEE5",
+        "type": "color",
+        "description": "Fondo predeterminado"
+      },
+      "graphite": {
+        "value": "#6B6B72",
+        "type": "color",
+        "description": "Texto de apoyo y líneas"
+      },
+      "cobalto": {
+        "value": "#2B41E5",
+        "type": "color",
+        "description": "Acento único — ≤ 5% superficie"
+      }
+    },
+    "neutrals": {
+      "paper-100": {
+        "value": "#F1EEE5",
+        "type": "color"
+      },
+      "paper-200": {
+        "value": "#E4E0D3",
+        "type": "color"
+      },
+      "graph-300": {
+        "value": "#B9B5A8",
+        "type": "color"
+      },
+      "graph-500": {
+        "value": "#6B6B72",
+        "type": "color"
+      },
+      "ink-700": {
+        "value": "#3A3A40",
+        "type": "color"
+      },
+      "ink-900": {
+        "value": "#0E0E12",
+        "type": "color"
+      }
+    },
+    "rule": {
+      "value": "#DAD6CB",
+      "type": "color",
+      "description": "Líneas y bordes"
+    },
+    "states": {
+      "success": {
+        "value": "#1F8A5B",
+        "type": "color"
+      },
+      "warning": {
+        "value": "#B8860B",
+        "type": "color"
+      },
+      "error": {
+        "value": "#C53030",
+        "type": "color"
+      }
+    }
+  },
+  "meta": {
+    "version": "2.0",
+    "edition": "Cobalto",
+    "updated": "2026-05",
+    "author": "Draft Studio — Dirección creativa interna"
+  }
+}

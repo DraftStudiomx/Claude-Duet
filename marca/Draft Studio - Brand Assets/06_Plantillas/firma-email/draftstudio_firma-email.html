@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8" />
+<title>Draft Studio — Firma de correo</title>
+<style>
+  body { font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; background: #F1EEE5; padding: 40px; margin: 0; color: #0E0E12; }
+  .container { max-width: 720px; margin: 0 auto; }
+  h1 { font-weight: 500; font-size: 24px; letter-spacing: -0.02em; margin: 0 0 6px; }
+  .lede { color: #6B6B72; font-size: 14px; margin: 0 0 28px; max-width: 60ch; line-height: 1.5; }
+  .preview-frame { background: #fff; border: 1px solid #DAD6CB; padding: 32px; margin-bottom: 32px; }
+  .code-frame { background: #0E0E12; color: #F1EEE5; padding: 20px 22px; font-family: ui-monospace, "Geist Mono", monospace; font-size: 12px; line-height: 1.6; border-radius: 0; overflow-x: auto; white-space: pre; }
+  .instructions { border-left: 2px solid #2B41E5; padding-left: 16px; margin: 24px 0 28px; font-size: 13.5px; line-height: 1.55; color: #3A3A40; }
+  .instructions b { color: #0E0E12; }
+  .mono { font-family: "Geist Mono", ui-monospace, monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B72; }
+  hr { border: none; border-top: 1px solid #DAD6CB; margin: 32px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<span class="mono">DS-FIRMA · 001</span>
+<h1>Firma de correo · plantilla HTML</h1>
+<p class="lede">Pegar tal cual en la sección de firmas de tu cliente de correo (Gmail, Outlook, Apple Mail, Spark). Inline styles + tabla — compatible con todos los clientes.</p>
+
+<div class="instructions">
+  <b>Cómo instalarla en Gmail:</b> Ajustes → Ver todos los ajustes → General → Firma → Crear nueva. Copia el bloque renderizado abajo (no el código), pégalo en el editor, guarda. En la primera versión Gmail puede achicar el logo SVG — si pasa, sustituye el SVG por la versión PNG horizontal 256 px del paquete.
+</div>
+
+<!-- ━━━━━━━━ PREVIEW ━━━━━━━━ -->
+<span class="mono">PREVIEW — selecciona y copia este bloque entero ↓</span>
+<div class="preview-frame">
+
+<!-- ★ INICIO FIRMA ★ -->
+<table cellpadding="0" cellspacing="0" border="0" style="font-family:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#0E0E12;font-size:14px;line-height:1.55;border-collapse:collapse;">
+  <tr>
+    <td style="padding-right:20px;border-right:1px solid #DAD6CB;vertical-align:top;">
+      <svg width="56" height="56" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 14V5H14M50 5H59V14M59 50V59H50M14 59H5V50" stroke="#0E0E12" stroke-width="2.5" fill="none"/>
+        <path d="M20 18H34C40.627 18 46 23.373 46 30V34C46 40.627 40.627 46 34 46H20V18Z" stroke="#0E0E12" stroke-width="2.5" fill="none"/>
+      </svg>
+    </td>
+    <td style="padding-left:20px;vertical-align:top;">
+      <div style="font-weight:600;font-size:15px;color:#0E0E12;letter-spacing:-0.01em;margin-bottom:2px;">Sergio Eduardo López Lázaro</div>
+      <div style="font-family:'Geist Mono',ui-monospace,monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#6B6B72;margin-bottom:10px;">FUNDADOR · DRAFT STUDIO</div>
+      <div style="border-top:1px solid #DAD6CB;padding-top:10px;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;line-height:1.7;color:#3A3A40;">
+        <div><span style="color:#6B6B72;display:inline-block;width:16px;">e</span> <a href="mailto:hey@draftstudio.mx" style="color:#0E0E12;text-decoration:none;">hey@draftstudio.mx</a></div>
+        <div><span style="color:#6B6B72;display:inline-block;width:16px;">w</span> <a href="https://draftstudio.mx" style="color:#0E0E12;text-decoration:none;">draftstudio.mx</a></div>
+        <div><span style="color:#6B6B72;display:inline-block;width:16px;">t</span> +52 442 485 0730</div>
+      </div>
+      <div style="margin-top:10px;font-family:'Geist Mono',ui-monospace,monospace;font-size:9.5px;letter-spacing:0.1em;text-transform:uppercase;color:#2B41E5;">— No es una página web. Es <i>LA</i> página web. —</div>
+    </td>
+  </tr>
+</table>
+<!-- ★ FIN FIRMA ★ -->
+
+</div>
+
+<span class="mono">CÓDIGO FUENTE — pega esto si tu cliente acepta HTML crudo ↓</span>
+<div class="code-frame">&lt;table cellpadding="0" cellspacing="0" border="0" style="font-family:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#0E0E12;font-size:14px;line-height:1.55;border-collapse:collapse;"&gt;
+  &lt;tr&gt;
+    &lt;td style="padding-right:20px;border-right:1px solid #DAD6CB;vertical-align:top;"&gt;
+      &lt;svg width="56" height="56" viewBox="0 0 64 64"&gt;
+        &lt;path d="M5 14V5H14M50 5H59V14M59 50V59H50M14 59H5V50" stroke="#0E0E12" stroke-width="2.5" fill="none"/&gt;
+        &lt;path d="M20 18H34C40.627 18 46 23.373 46 30V34C46 40.627 40.627 46 34 46H20V18Z" stroke="#0E0E12" stroke-width="2.5" fill="none"/&gt;
+      &lt;/svg&gt;
+    &lt;/td&gt;
+    &lt;td style="padding-left:20px;vertical-align:top;"&gt;
+      &lt;div style="font-weight:600;font-size:15px;color:#0E0E12;letter-spacing:-0.01em;margin-bottom:2px;"&gt;Sergio Eduardo López Lázaro&lt;/div&gt;
+      &lt;div style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#6B6B72;margin-bottom:10px;"&gt;FUNDADOR · DRAFT STUDIO&lt;/div&gt;
+      &lt;div style="border-top:1px solid #DAD6CB;padding-top:10px;font-family:'Geist Mono',monospace;font-size:11px;line-height:1.7;color:#3A3A40;"&gt;
+        &lt;div&gt;&lt;span style="color:#6B6B72;display:inline-block;width:16px;"&gt;e&lt;/span&gt; &lt;a href="mailto:hey@draftstudio.mx" style="color:#0E0E12;text-decoration:none;"&gt;hey@draftstudio.mx&lt;/a&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;span style="color:#6B6B72;display:inline-block;width:16px;"&gt;w&lt;/span&gt; &lt;a href="https://draftstudio.mx" style="color:#0E0E12;text-decoration:none;"&gt;draftstudio.mx&lt;/a&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;span style="color:#6B6B72;display:inline-block;width:16px;"&gt;t&lt;/span&gt; +52 442 485 0730&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div style="margin-top:10px;font-family:'Geist Mono',monospace;font-size:9.5px;letter-spacing:0.1em;text-transform:uppercase;color:#2B41E5;"&gt;— No es una página web. Es &lt;i&gt;LA&lt;/i&gt; página web. —&lt;/div&gt;
+    &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</div>
+
+<hr/>
+
+<div class="instructions">
+  <b>Personaliza los datos</b> · cambia nombre, rol, email y teléfono — el resto se mantiene idéntico para conservar la consistencia de marca a través del equipo.
+</div>
+
+</div>
+</body>
+</html>

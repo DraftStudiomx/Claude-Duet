@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8" />
+<title>Draft Studio — Logos imprimibles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  @page { size: letter; margin: 18mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; font-family: "Geist", system-ui, sans-serif; -webkit-font-smoothing: antialiased; color: #0E0E12; }
+  .mono { font-family: "Geist Mono", ui-monospace, monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B72; }
+
+  .page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 32px 40px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    page-break-after: always;
+    background: #F1EEE5;
+  }
+  .page:last-child { page-break-after: auto; }
+  .page--ink { background: #0E0E12; color: #F1EEE5; }
+  .page--ink .mono { color: #B9B5A8; }
+
+  .page__head {
+    display: grid; grid-template-columns: 1fr auto; align-items: baseline;
+    padding-bottom: 14px; border-bottom: 1px solid currentColor;
+  }
+  .page__head h2 { margin: 0; font-weight: 500; font-size: 24px; letter-spacing: -0.02em; }
+
+  .stage {
+    display: grid; place-items: center; padding: 32px;
+  }
+  .stage svg { width: 80%; max-width: 540px; }
+
+  .page__foot {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;
+    padding-top: 12px; border-top: 1px solid currentColor;
+  }
+  .page__foot b { font-weight: 500; font-size: 12px; }
+
+  /* Header utility on first page only */
+  .cover { background: #F1EEE5; }
+  .cover .lead { font-size: 30px; font-weight: 500; letter-spacing: -0.02em; margin: 24px 0 6px; }
+  .cover ul { list-style: none; padding: 0; margin: 18px 0 0; }
+  .cover li { padding: 8px 0; border-bottom: 1px dashed #DAD6CB; display: flex; justify-content: space-between; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<!-- ━━━━━━━━ PORTADA ━━━━━━━━ -->
+<section class="page cover">
+  <header class="page__head">
+    <div>
+      <span class="mono">DS-LOGO · 001</span>
+      <h2>Logos imprimibles — paquete completo</h2>
+    </div>
+    <span class="mono">v2.0 · COBALTO · 2026.05</span>
+  </header>
+  <div style="padding-top:36px">
+    <p class="lead">Una variante por hoja. Listo para Cmd+P → Guardar como PDF.</p>
+    <p style="color:#6B6B72;max-width:60ch;line-height:1.55">Cada hoja contiene una variante del logo a tamaño operativo, sobre fondo aprobado, con las marcas de registro y la metadata técnica al pie.</p>
+
+    <ul>
+      <li><b>Hoja 02</b> <span class="mono">PRINCIPAL HORIZONTAL · SOBRE PAPER</span></li>
+      <li><b>Hoja 03</b> <span class="mono">PRINCIPAL HORIZONTAL · SOBRE INK</span></li>
+      <li><b>Hoja 04</b> <span class="mono">ÍCONO SOLO · CORNER MARKS + D</span></li>
+      <li><b>Hoja 05</b> <span class="mono">APILADO · VERTICAL</span></li>
+      <li><b>Hoja 06</b> <span class="mono">MONOGRAMA DS</span></li>
+      <li><b>Hoja 07</b> <span class="mono">WORDMARK + REDLINE</span></li>
+    </ul>
+  </div>
+  <footer class="page__foot mono">
+    <span>DRAFT STUDIO</span>
+    <span style="text-align:center">draftstudio.mx</span>
+    <span style="text-align:right">01 / 07</span>
+  </footer>
+</section>
+
+<!-- ━━━━━━━━ HOJA 02 — HORIZONTAL COLOR ━━━━━━━━ -->
+<section class="page">
+  <header class="page__head"><div><span class="mono">DS-LOGO · 002</span><h2>Principal — horizontal sobre Paper</h2></div><span class="mono">v2.0 · COBALTO</span></header>
+  <div class="stage">
+    <svg viewBox="0 0 360 90">
+      <path d="M10 22V10H22M70 10H82V22M82 68V80H70M22 80H10V68" stroke="#0E0E12" stroke-width="2.2" fill="none" stroke-linecap="square"/>
+      <path d="M28 25H45.5C55.165 25 63 32.835 63 42.5V47.5C63 57.165 55.165 65 45.5 65H28V25Z" stroke="#0E0E12" stroke-width="2.6" fill="none"/>
+      <text x="105" y="58" font-family="Geist" font-weight="500" font-size="36" letter-spacing="-1.4" fill="#0E0E12">Draft Studio</text>
+    </svg>
+  </div>
+  <footer class="page__foot mono"><span>FONDO · PAPER #F1EEE5</span><span style="text-align:center">TRAZO · INK #0E0E12</span><span style="text-align:right">02 / 07</span></footer>
+</section>
+
+<!-- ━━━━━━━━ HOJA 03 — HORIZONTAL BLANCO ━━━━━━━━ -->
+<section class="page page--ink">
+  <header class="page__head"><div><span class="mono">DS-LOGO · 003</span><h2>Principal — horizontal sobre Ink</h2></div><span class="mono">v2.0 · COBALTO</span></header>
+  <div class="stage">
+    <svg viewBox="0 0 360 90">
+      <path d="M10 22V10H22M70 10H82V22M82 68V80H70M22 80H10V68" stroke="#F1EEE5" stroke-width="2.2" fill="none" stroke-linecap="square"/>
+      <path d="M28 25H45.5C55.165 25 63 32.835 63 42.5V47.5C63 57.165 55.165 65 45.5 65H28V25Z" stroke="#F1EEE5" stroke-width="2.6" fill="none"/>
+      <text x="105" y="58" font-family="Geist" font-weight="500" font-size="36" letter-spacing="-1.4" fill="#F1EEE5">Draft Studio</text>
+    </svg>
+  </div>
+  <footer class="page__foot mono"><span>FONDO · INK #0E0E12</span><span style="text-align:center">TRAZO · PAPER #F1EEE5</span><span style="text-align:right">03 / 07</span></footer>
+</section>
+
+<!-- ━━━━━━━━ HOJA 04 — ÍCONO ━━━━━━━━ -->
+<section class="page">
+  <header class="page__head"><div><span class="mono">DS-LOGO · 004</span><h2>Ícono solo — corner marks + D</h2></div><span class="mono">v2.0 · COBALTO</span></header>
+  <div class="stage">
+    <svg viewBox="0 0 120 120" style="width:50%;max-width:340px">
+      <path d="M14 30V14H30M90 14H106V30M106 90V106H90M30 106H14V90" stroke="#0E0E12" stroke-width="3" fill="none" stroke-linecap="square"/>
+      <path d="M38 35H65C77.7025 35 88 45.2975 88 58V62C88 74.7025 77.7025 85 65 85H38V35Z" stroke="#0E0E12" stroke-width="3.4" fill="none"/>
+    </svg>
+  </div>
+  <footer class="page__foot mono"><span>USO · FAVICON · AVATAR · APP TILE</span><span style="text-align:center">CAJA · 1:1</span><span style="text-align:right">04 / 07</span></footer>
+</section>
+
+<!-- ━━━━━━━━ HOJA 05 — APILADO ━━━━━━━━ -->
+<section class="page">
+  <header class="page__head"><div><span class="mono">DS-LOGO · 005</span><h2>Apilado · vertical</h2></div><span class="mono">v2.0 · COBALTO</span></header>
+  <div class="stage">
+    <svg viewBox="0 0 240 200" style="width:55%;max-width:380px">
+      <g transform="translate(80 0)">
+        <path d="M14 30V14H30M50 14H66V30M66 90V106H50M30 106H14V90" stroke="#0E0E12" stroke-width="2.6" fill="none" stroke-linecap="square"/>
+      </g>
+      <path d="M102 35H120C130.493 35 139 43.5066 139 54V58C139 68.4934 130.493 77 120 77H102V35Z" stroke="#0E0E12" stroke-width="3" fill="none"/>
+      <text x="120" y="160" text-anchor="middle" font-family="Geist" font-weight="500" font-size="32" letter-spacing="-1.2" fill="#0E0E12">Draft Studio</text>
+    </svg>
+  </div>
+  <footer class="page__foot mono"><span>USO · FORMATOS CUADRADOS · CARATULAS</span><span style="text-align:center">CAJA · 6:5</span><span style="text-align:right">05 / 07</span></footer>
+</section>
+
+<!-- ━━━━━━━━ HOJA 06 — MONOGRAMA DS ━━━━━━━━ -->
+<section class="page">
+  <header class="page__head"><div><span class="mono">DS-LOGO · 006</span><h2>Monograma DS</h2></div><span class="mono">v2.0 · COBALTO</span></header>
+  <div class="stage">
+    <svg viewBox="0 0 120 120" style="width:50%;max-width:340px">
+      <path d="M14 30V14H30M90 14H106V30M106 90V106H90M30 106H14V90" stroke="#0E0E12" stroke-width="3" fill="none" stroke-linecap="square"/>
+      <text x="60" y="78" text-anchor="middle" font-family="Geist" font-weight="600" font-size="50" letter-spacing="-2.6" fill="#0E0E12">DS</text>
+      <circle cx="98" cy="100" r="2.4" fill="#2B41E5"/>
+    </svg>
+  </div>
+  <footer class="page__foot mono"><span>USO · APP TILE · SLACK · ESPACIOS &lt; 32 PX</span><span style="text-align:center">PUNTO COBALTO · BR</span><span style="text-align:right">06 / 07</span></footer>
+</section>
+
+<!-- ━━━━━━━━ HOJA 07 — WORDMARK + REDLINE ━━━━━━━━ -->
+<section class="page">
+  <header class="page__head"><div><span class="mono">DS-LOGO · 007</span><h2>Wordmark + redline</h2></div><span class="mono">v2.0 · COBALTO</span></header>
+  <div class="stage">
+    <svg viewBox="0 0 360 120">
+      <text x="0" y="56" font-family="Geist" font-weight="500" font-size="44" letter-spacing="-1.8" fill="#0E0E12">Draft Studio</text>
+      <line x1="0" y1="76" x2="278" y2="76" stroke="#2B41E5" stroke-width="1.5"/>
+      <line x1="0" y1="70" x2="0" y2="82" stroke="#2B41E5" stroke-width="1.5"/>
+      <line x1="139" y1="70" x2="139" y2="82" stroke="#2B41E5" stroke-width="1.5"/>
+      <line x1="278" y1="70" x2="278" y2="82" stroke="#2B41E5" stroke-width="1.5"/>
+      <text x="0" y="104" font-family="Geist Mono" font-size="10" fill="#2B41E5" letter-spacing="1.5">— 278u — REDLINE 1.5pt</text>
+    </svg>
+  </div>
+  <footer class="page__foot mono"><span>USO · WATERMARK · FIRMA EDITORIAL · FOOTER PDF</span><span style="text-align:center">CAJA · 3:1</span><span style="text-align:right">07 / 07</span></footer>
+</section>
+
+</body>
+</html>

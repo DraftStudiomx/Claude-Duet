@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8" />
+<title>Draft Studio — Hoja membretada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  @page { size: letter; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; font-family: "Geist", system-ui, sans-serif; color: #0E0E12; }
+  .mono { font-family: "Geist Mono", ui-monospace, monospace; font-size: 9pt; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B72; }
+
+  .page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 22mm 24mm;
+    background: #F1EEE5;
+    background-image: linear-gradient(to right, rgba(14,14,18,0.025) 1px, transparent 1px);
+    background-size: 20mm 100%;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 18mm;
+    page-break-after: always;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  /* HEADER */
+  header { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 24px; padding-bottom: 12mm; border-bottom: 1px solid #0E0E12; }
+  header .brand { display: flex; align-items: center; gap: 14px; }
+  header .brand svg { width: 28px; height: 28px; }
+  header .brand b { font-weight: 600; font-size: 16pt; letter-spacing: -0.015em; }
+  header .doc { text-align: right; line-height: 1.5; }
+  header .corner-marks { position: relative; width: 0; height: 0; }
+
+  /* Decorative corner marks on the page */
+  .corner { position: absolute; width: 6mm; height: 6mm; border-color: #6B6B72; border-style: solid; }
+  .corner.tl { top: 10mm; left: 10mm; border-width: 1.2px 0 0 1.2px; }
+  .corner.tr { top: 10mm; right: 10mm; border-width: 1.2px 1.2px 0 0; }
+  .corner.bl { bottom: 10mm; left: 10mm; border-width: 0 0 1.2px 1.2px; }
+  .corner.br { bottom: 10mm; right: 10mm; border-width: 0 1.2px 1.2px 0; }
+
+  /* BODY */
+  .body { padding: 0; max-width: 60ch; }
+  .meta { display: grid; grid-template-columns: auto 1fr; gap: 4px 18mm; font-family: "Geist Mono"; font-size: 9pt; color: #3A3A40; margin-bottom: 8mm; }
+  .meta span:nth-child(odd) { color: #6B6B72; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .body h1 { font-weight: 500; font-size: 22pt; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 6mm; }
+  .body p { font-size: 11pt; line-height: 1.6; margin: 0 0 4mm; text-wrap: pretty; }
+  .body em { font-style: italic; font-weight: 500; }
+
+  /* SIGNATURE */
+  .sig { margin-top: 12mm; display: grid; grid-template-columns: auto 1fr; gap: 4mm 14mm; align-items: end; }
+  .sig__line { border-top: 1px solid #0E0E12; padding-top: 3mm; font-size: 9.5pt; }
+  .sig__line b { display: block; font-weight: 500; font-size: 11pt; letter-spacing: -0.01em; margin-bottom: 2mm; }
+  .sig__line .mono { font-size: 8.5pt; }
+
+  /* FOOTER */
+  footer { padding-top: 8mm; border-top: 1px solid #DAD6CB; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; font-size: 9pt; color: #6B6B72; }
+  footer b { display: block; color: #0E0E12; font-family: "Geist Mono"; font-size: 8.5pt; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; margin-bottom: 1mm; }
+
+  @media print {
+    body { background: white; }
+    .page { background-image: linear-gradient(to right, rgba(14,14,18,0.025) 1px, transparent 1px); background-size: 20mm 100%; }
+  }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 32 32"><path d="M3 8V3H8M29 3H24V8M29 24V29H24M3 24V29H8" stroke="#0E0E12" stroke-width="2" fill="none"/><path d="M11 10H17C20.314 10 23 12.686 23 16C23 19.314 20.314 22 17 22H11V10Z" stroke="#0E0E12" stroke-width="2" fill="none"/></svg>
+      <b>Draft Studio</b>
+    </div>
+    <span class="mono" style="text-align:center;color:#6B6B72;font-size:8pt">— OPERANDO DESDE LEÓN, GTO · MX —</span>
+    <div class="doc mono">
+      DOC · DS-LTR-001<br/>
+      2026.05.18
+    </div>
+  </header>
+
+  <main class="body">
+    <div class="meta">
+      <span>Para</span><span>[Nombre del destinatario · Empresa]</span>
+      <span>De</span><span>Sergio Eduardo López Lázaro · Fundador</span>
+      <span>Asunto</span><span>[Asunto de la carta]</span>
+      <span>Versión</span><span>v1.0 — borrador para revisión</span>
+    </div>
+
+    <h1>Estimado/a [Nombre],</h1>
+
+    <p>[Primer párrafo · Contexto. Una frase concreta que abre la conversación. No relleno: dato, fecha, decisión o pregunta específica.]</p>
+
+    <p>[Segundo párrafo · Sustancia. La razón real de esta carta. Si es propuesta, alcance. Si es seguimiento, qué pasó y qué sigue. Si es decisión, criterio y consecuencia.]</p>
+
+    <p>[Tercer párrafo · Próximo paso. Quién hace qué, para cuándo. Sin condicionales innecesarios. Una acción, una fecha, un responsable.]</p>
+
+    <p>Quedo atento/a a tu respuesta.</p>
+
+    <div class="sig">
+      <div></div>
+      <div class="sig__line">
+        <b>Sergio Eduardo López Lázaro</b>
+        <span class="mono">FUNDADOR · DRAFT STUDIO</span>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div>
+      <b>Contacto</b>
+      hey@draftstudio.mx<br/>
+      +52 442 485 0730
+    </div>
+    <div>
+      <b>Estudio</b>
+      León, Guanajuato<br/>
+      México · Operación global
+    </div>
+    <div style="text-align:right">
+      <b>Web</b>
+      draftstudio.mx<br/>
+      ● ACTIVO · v2.0 COBALTO
+    </div>
+  </footer>
+</section>
+
+</body>
+</html>

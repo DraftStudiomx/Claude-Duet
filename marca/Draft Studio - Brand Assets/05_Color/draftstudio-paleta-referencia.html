@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8" />
+<title>Draft Studio — Paleta de referencia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  @page { size: letter; margin: 18mm; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: #F1EEE5;
+    color: #0E0E12;
+    font-family: "Geist", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body { padding: 32px 40px; max-width: 920px; margin: 0 auto; }
+  .mono { font-family: "Geist Mono", ui-monospace, monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B72; }
+  header { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding-bottom: 18px; border-bottom: 1px solid #0E0E12; margin-bottom: 28px; }
+  header h1 { margin: 0; font-weight: 500; font-size: 40px; letter-spacing: -0.025em; }
+  header em { font-style: italic; font-weight: 500; color: #2B41E5; }
+  header .meta { text-align: right; line-height: 1.5; }
+
+  .group { margin-bottom: 36px; }
+  .group h2 { font-size: 14px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #6B6B72; margin: 0 0 14px; }
+
+  .row-primary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .swatch {
+    border: 1px solid #DAD6CB;
+    background: #F1EEE5;
+  }
+  .swatch__chip { aspect-ratio: 4 / 3; }
+  .swatch__body { padding: 12px 14px 16px; }
+  .swatch__name { font-weight: 600; font-size: 16px; letter-spacing: -0.01em; }
+  .swatch__role { font-family: "Geist Mono"; font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase; color: #6B6B72; margin-top: 2px; }
+  .swatch__codes { font-family: "Geist Mono"; font-size: 10px; line-height: 1.7; color: #3A3A40; margin-top: 10px; border-top: 1px dashed #DAD6CB; padding-top: 8px; }
+  .swatch__codes span { color: #6B6B72; display: inline-block; min-width: 38px; }
+
+  .row-neutrals { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .neutral { border: 1px solid #DAD6CB; background: #F1EEE5; padding: 0; }
+  .neutral__chip { aspect-ratio: 1 / 1; }
+  .neutral__body { padding: 8px 10px; }
+  .neutral__lbl { font-family: "Geist Mono"; font-size: 8.5px; letter-spacing: 0.05em; text-transform: uppercase; color: #6B6B72; }
+  .neutral__hex { font-family: "Geist Mono"; font-size: 11px; margin-top: 2px; }
+
+  .ratio { margin-top: 6px; padding: 14px 16px; border: 1px solid #DAD6CB; }
+  .ratio__bar { display: flex; height: 26px; }
+  .ratio__bar i { display: grid; place-items: center; font-style: normal; font-family: "Geist Mono"; font-size: 10px; letter-spacing: 0.05em; }
+  .ratio__note { font-size: 12px; color: #6B6B72; margin-top: 8px; }
+
+  footer { margin-top: 30px; padding-top: 16px; border-top: 1px solid #DAD6CB; display: flex; justify-content: space-between; }
+  footer .mono { font-size: 9.5px; }
+
+  /* print tuning */
+  @media print {
+    body { padding: 0; }
+    .group { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <span class="mono">DOCUMENTO · DS-PAL-001</span>
+    <h1>Paleta de referencia<em>_</em></h1>
+  </div>
+  <div class="meta mono">
+    DRAFT STUDIO<br/>
+    v2.0 · COBALTO<br/>
+    EDICIÓN 2026.05 · ES
+  </div>
+</header>
+
+<section class="group">
+  <h2>Roles primarios — 4 colores fijos</h2>
+  <div class="row-primary">
+    <div class="swatch">
+      <div class="swatch__chip" style="background:#0E0E12"></div>
+      <div class="swatch__body">
+        <div class="swatch__name">Ink</div>
+        <div class="swatch__role">Fondos / tipografía oscura</div>
+        <div class="swatch__codes">
+          <div><span>HEX</span>#0E0E12</div>
+          <div><span>RGB</span>14 · 14 · 18</div>
+          <div><span>CMYK</span>78 · 75 · 65 · 90</div>
+          <div><span>PANTONE</span>Black 6 C</div>
+        </div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch__chip" style="background:#F1EEE5;border-bottom:1px solid #DAD6CB"></div>
+      <div class="swatch__body">
+        <div class="swatch__name">Paper</div>
+        <div class="swatch__role">Fondo predeterminado</div>
+        <div class="swatch__codes">
+          <div><span>HEX</span>#F1EEE5</div>
+          <div><span>RGB</span>241 · 238 · 229</div>
+          <div><span>CMYK</span>5 · 5 · 12 · 0</div>
+          <div><span>PANTONE</span>Warm Gray 1 C</div>
+        </div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch__chip" style="background:#6B6B72"></div>
+      <div class="swatch__body">
+        <div class="swatch__name">Graphite</div>
+        <div class="swatch__role">Texto de apoyo / líneas</div>
+        <div class="swatch__codes">
+          <div><span>HEX</span>#6B6B72</div>
+          <div><span>RGB</span>107 · 107 · 114</div>
+          <div><span>CMYK</span>58 · 51 · 46 · 17</div>
+          <div><span>PANTONE</span>Cool Gray 10 C</div>
+        </div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch__chip" style="background:#2B41E5"></div>
+      <div class="swatch__body">
+        <div class="swatch__name">Cobalto</div>
+        <div class="swatch__role">Acento único · ≤ 5%</div>
+        <div class="swatch__codes">
+          <div><span>HEX</span>#2B41E5</div>
+          <div><span>RGB</span>43 · 65 · 229</div>
+          <div><span>CMYK</span>81 · 72 · 0 · 10</div>
+          <div><span>PANTONE</span>2728 C</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="group">
+  <h2>Escala neutra — 6 pasos</h2>
+  <div class="row-neutrals">
+    <div class="neutral"><div class="neutral__chip" style="background:#F1EEE5;border-bottom:1px solid #DAD6CB"></div><div class="neutral__body"><div class="neutral__lbl">Paper / 100</div><div class="neutral__hex">#F1EEE5</div></div></div>
+    <div class="neutral"><div class="neutral__chip" style="background:#E4E0D3"></div><div class="neutral__body"><div class="neutral__lbl">Paper / 200</div><div class="neutral__hex">#E4E0D3</div></div></div>
+    <div class="neutral"><div class="neutral__chip" style="background:#B9B5A8"></div><div class="neutral__body"><div class="neutral__lbl">Graph / 300</div><div class="neutral__hex">#B9B5A8</div></div></div>
+    <div class="neutral"><div class="neutral__chip" style="background:#6B6B72"></div><div class="neutral__body"><div class="neutral__lbl">Graph / 500</div><div class="neutral__hex">#6B6B72</div></div></div>
+    <div class="neutral"><div class="neutral__chip" style="background:#3A3A40"></div><div class="neutral__body"><div class="neutral__lbl">Ink / 700</div><div class="neutral__hex">#3A3A40</div></div></div>
+    <div class="neutral"><div class="neutral__chip" style="background:#0E0E12"></div><div class="neutral__body"><div class="neutral__lbl">Ink / 900</div><div class="neutral__hex">#0E0E12</div></div></div>
+  </div>
+</section>
+
+<section class="group">
+  <h2>Proporción operativa</h2>
+  <div class="ratio">
+    <div class="ratio__bar">
+      <i style="width:55%;background:#F1EEE5;border:1px solid #DAD6CB;color:#0E0E12">Paper 55%</i>
+      <i style="width:30%;background:#0E0E12;color:#F1EEE5">Ink 30%</i>
+      <i style="width:10%;background:#6B6B72;color:#F1EEE5">Graphite 10%</i>
+      <i style="width:5%;background:#2B41E5;color:#fff">Cobalto 5%</i>
+    </div>
+    <p class="ratio__note">El Cobalto nunca supera el 5–7% de la superficie. Su trabajo es señalar — no decorar.</p>
+  </div>
+</section>
+
+<footer>
+  <span class="mono">DRAFT · STUDIO — ESTUDIO DIGITAL · GLOBAL</span>
+  <span class="mono">draftstudio.mx · hey@draftstudio.mx</span>
+</footer>
+
+</body>
+</html>

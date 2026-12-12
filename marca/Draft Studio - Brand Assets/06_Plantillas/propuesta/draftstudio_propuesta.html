@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8" />
+<title>Draft Studio — Propuesta comercial · plantilla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  @page { size: letter; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; font-family: "Geist", system-ui, sans-serif; color: #0E0E12; font-size: 11pt; line-height: 1.55; }
+  .mono { font-family: "Geist Mono", ui-monospace, monospace; font-size: 9pt; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B72; }
+  em { font-style: italic; font-weight: 500; }
+
+  .page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 22mm 24mm;
+    background: #F1EEE5;
+    background-image: linear-gradient(to right, rgba(14,14,18,0.025) 1px, transparent 1px);
+    background-size: 20mm 100%;
+    page-break-after: always;
+    position: relative;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  /* HEADER STRIP */
+  .strip {
+    display: grid; grid-template-columns: auto 1fr auto;
+    padding-bottom: 8mm; margin-bottom: 10mm;
+    border-bottom: 1px solid #0E0E12;
+    align-items: baseline;
+    gap: 18px;
+  }
+  .strip .brand { display: flex; align-items: center; gap: 12px; }
+  .strip .brand svg { width: 22px; height: 22px; }
+  .strip .brand b { font-weight: 500; font-size: 11pt; letter-spacing: -0.01em; }
+  .strip .center { text-align: center; }
+  .strip .num { text-align: right; }
+
+  /* FOOTER STRIP */
+  .foot {
+    position: absolute; bottom: 14mm; left: 24mm; right: 24mm;
+    border-top: 1px solid #DAD6CB; padding-top: 4mm;
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    font-family: "Geist Mono"; font-size: 8.5pt; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B72;
+  }
+  .foot .center { text-align: center; }
+  .foot .right { text-align: right; }
+
+  /* ━━━ COVER ━━━ */
+  .cover { padding: 32mm 24mm; }
+  .cover .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin: 14mm 0 18mm; }
+  .cover .meta span { color: #6B6B72; font-family: "Geist Mono"; font-size: 9pt; letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 2mm; }
+  .cover .meta b { font-weight: 500; font-size: 13pt; letter-spacing: -0.01em; }
+  .cover h1 { font-weight: 500; font-size: 44pt; letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 8mm; max-width: 18ch; }
+  .cover h1 .accent { color: #2B41E5; font-style: italic; }
+  .cover .lede { font-size: 13pt; line-height: 1.45; max-width: 56ch; color: #3A3A40; }
+
+  /* ━━━ SECTION ━━━ */
+  .sec__head { display: grid; grid-template-columns: 24mm 1fr auto; align-items: baseline; padding-bottom: 4mm; margin-bottom: 8mm; border-bottom: 1px solid #DAD6CB; }
+  .sec__num { font-family: "Geist Mono"; font-size: 9pt; letter-spacing: 0.1em; color: #6B6B72; }
+  .sec__title { font-weight: 500; font-size: 22pt; letter-spacing: -0.02em; margin: 0; }
+  .sec__tag { font-family: "Geist Mono"; font-size: 9pt; letter-spacing: 0.08em; color: #6B6B72; }
+
+  h2.block { font-weight: 500; font-size: 15pt; letter-spacing: -0.015em; margin: 6mm 0 3mm; }
+  p { margin: 0 0 4mm; text-wrap: pretty; }
+
+  ul.scope { list-style: none; padding: 0; margin: 4mm 0; }
+  ul.scope li { padding: 3mm 0; border-bottom: 1px dashed #DAD6CB; font-size: 11pt; display: grid; grid-template-columns: 6mm 1fr; }
+  ul.scope li::before { content: "→"; color: #2B41E5; }
+  ul.scope li b { font-weight: 500; }
+
+  .pricing { margin-top: 8mm; border: 1px solid #0E0E12; padding: 6mm; background: #FBF8F0; }
+  .pricing__row { display: grid; grid-template-columns: 1fr auto; padding: 3mm 0; border-bottom: 1px dashed #DAD6CB; align-items: baseline; }
+  .pricing__row:last-child { border-bottom: none; padding-top: 5mm; margin-top: 2mm; border-top: 1px solid #0E0E12; }
+  .pricing__row span { font-size: 10.5pt; }
+  .pricing__row b { font-family: "Geist Mono"; font-size: 12pt; }
+  .pricing__row.total b { font-family: "Geist"; font-weight: 500; font-size: 18pt; letter-spacing: -0.015em; }
+
+  .measures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8mm; margin: 6mm 0; padding: 4mm 0; border-top: 1px solid #DAD6CB; border-bottom: 1px solid #DAD6CB; }
+  .measures div span { display: block; font-family: "Geist Mono"; font-size: 8.5pt; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B72; margin-bottom: 2mm; }
+  .measures div b { font-weight: 500; font-size: 14pt; letter-spacing: -0.015em; }
+</style>
+</head>
+<body>
+
+<!-- ━━━━━━━━ PORTADA ━━━━━━━━ -->
+<section class="page cover">
+  <div class="strip">
+    <div class="brand">
+      <svg viewBox="0 0 32 32"><path d="M3 8V3H8M29 3H24V8M29 24V29H24M3 24V29H8" stroke="#0E0E12" stroke-width="2" fill="none"/><path d="M11 10H17C20.314 10 23 12.686 23 16C23 19.314 20.314 22 17 22H11V10Z" stroke="#0E0E12" stroke-width="2" fill="none"/></svg>
+      <b>Draft Studio</b>
+    </div>
+    <span class="mono center">PROPUESTA COMERCIAL</span>
+    <span class="mono num">P-026 · 2026.05.18</span>
+  </div>
+
+  <div class="meta">
+    <div>
+      <span>Para</span>
+      <b>[Nombre del cliente · Empresa]</b>
+    </div>
+    <div>
+      <span>De</span>
+      <b>Draft Studio — Sergio E. López</b>
+    </div>
+    <div>
+      <span>Alcance</span>
+      <b>[Sistema editorial · E-commerce · etc.]</b>
+    </div>
+    <div>
+      <span>Vigencia</span>
+      <b>30 días naturales</b>
+    </div>
+  </div>
+
+  <h1>Construido para <span class="accent">funcionar</span><span style="color:#2B41E5">_</span></h1>
+  <p class="lede">No es una página web. Es <em>LA</em> página web. Esta propuesta documenta qué se construye, en cuánto tiempo y bajo qué criterio técnico. Si algo cambia en el camino, lo documentamos, lo cotizamos y decides tú.</p>
+
+  <div class="foot">
+    <span>DRAFT · STUDIO</span>
+    <span class="center">LEÓN, GTO · MX</span>
+    <span class="right">PÁG. 01 / 04</span>
+  </div>
+</section>
+
+<!-- ━━━━━━━━ 01 — CONTEXTO ━━━━━━━━ -->
+<section class="page">
+  <div class="strip">
+    <div class="brand"><svg viewBox="0 0 32 32"><path d="M3 8V3H8M29 3H24V8M29 24V29H24M3 24V29H8" stroke="#0E0E12" stroke-width="2" fill="none"/><path d="M11 10H17C20.314 10 23 12.686 23 16C23 19.314 20.314 22 17 22H11V10Z" stroke="#0E0E12" stroke-width="2" fill="none"/></svg><b>Draft Studio</b></div>
+    <span class="mono center">PROPUESTA P-026</span>
+    <span class="mono num">[CLIENTE]</span>
+  </div>
+
+  <header class="sec__head">
+    <span class="sec__num">01</span>
+    <h2 class="sec__title">Contexto</h2>
+    <span class="sec__tag">PÁG. 02</span>
+  </header>
+
+  <p>[Una o dos frases sobre el cliente y el momento del negocio. Concreto: industria, escala, lo que ya tienen y lo que falta. Sin adjetivos vacíos.]</p>
+
+  <p>[Lo que detectamos en la conversación inicial. La fricción real o el objetivo medible que motiva este proyecto.]</p>
+
+  <h2 class="block">Qué construimos</h2>
+  <ul class="scope">
+    <li><span></span><div><b>[Componente 1]</b> — Una frase específica que describe el entregable, sin marketing.</div></li>
+    <li><span></span><div><b>[Componente 2]</b> — Otra frase, otra responsabilidad clara.</div></li>
+    <li><span></span><div><b>[Componente 3]</b> — Etc.</div></li>
+    <li><span></span><div><b>Pruebas técnicas</b> — QA manual + Lighthouse ≥ 90 mobile + documentación de release.</div></li>
+  </ul>
+
+  <h2 class="block">Qué no construimos</h2>
+  <p>Definir lo que <em>no</em> entra en alcance es tan importante como lo que sí. [Lista corta de exclusiones explícitas — branding, fotografía, integraciones de terceros, etc.]</p>
+
+  <div class="foot"><span>DRAFT · STUDIO</span><span class="center">P-026</span><span class="right">02 / 04</span></div>
+</section>
+
+<!-- ━━━━━━━━ 02 — TIEMPOS ━━━━━━━━ -->
+<section class="page">
+  <div class="strip">
+    <div class="brand"><svg viewBox="0 0 32 32"><path d="M3 8V3H8M29 3H24V8M29 24V29H24M3 24V29H8" stroke="#0E0E12" stroke-width="2" fill="none"/><path d="M11 10H17C20.314 10 23 12.686 23 16C23 19.314 20.314 22 17 22H11V10Z" stroke="#0E0E12" stroke-width="2" fill="none"/></svg><b>Draft Studio</b></div>
+    <span class="mono center">PROPUESTA P-026</span>
+    <span class="mono num">[CLIENTE]</span>
+  </div>
+
+  <header class="sec__head">
+    <span class="sec__num">02</span>
+    <h2 class="sec__title">Tiempos y equipo</h2>
+    <span class="sec__tag">PÁG. 03</span>
+  </header>
+
+  <div class="measures">
+    <div><span>Inicio</span><b>[Fecha]</b></div>
+    <div><span>Release v1.0</span><b>[Fecha]</b></div>
+    <div><span>Duración</span><b>[N semanas]</b></div>
+    <div><span>Equipo dedicado</span><b>[N dev · QA · PM]</b></div>
+    <div><span>Mantenimiento</span><b>[Incluido / aparte]</b></div>
+    <div><span>Soporte post-release</span><b>30 días</b></div>
+  </div>
+
+  <h2 class="block">Hitos</h2>
+  <ul class="scope">
+    <li><span></span><div><b>Semana 1–2 · Descubrimiento técnico.</b> Auditamos, documentamos y definimos el alcance final.</div></li>
+    <li><span></span><div><b>Semana 3–6 · Construcción núcleo.</b> Desarrollamos los componentes principales, sin estética todavía.</div></li>
+    <li><span></span><div><b>Semana 7–8 · Diseño + integración.</b> Aplicamos el sistema visual y conectamos los servicios externos.</div></li>
+    <li><span></span><div><b>Semana 9 · QA + release.</b> Pruebas manuales, métricas y go-live documentado.</div></li>
+  </ul>
+
+  <div class="foot"><span>DRAFT · STUDIO</span><span class="center">P-026</span><span class="right">03 / 04</span></div>
+</section>
+
+<!-- ━━━━━━━━ 03 — INVERSIÓN ━━━━━━━━ -->
+<section class="page">
+  <div class="strip">
+    <div class="brand"><svg viewBox="0 0 32 32"><path d="M3 8V3H8M29 3H24V8M29 24V29H24M3 24V29H8" stroke="#0E0E12" stroke-width="2" fill="none"/><path d="M11 10H17C20.314 10 23 12.686 23 16C23 19.314 20.314 22 17 22H11V10Z" stroke="#0E0E12" stroke-width="2" fill="none"/></svg><b>Draft Studio</b></div>
+    <span class="mono center">PROPUESTA P-026</span>
+    <span class="mono num">[CLIENTE]</span>
+  </div>
+
+  <header class="sec__head">
+    <span class="sec__num">03</span>
+    <h2 class="sec__title">Inversión</h2>
+    <span class="sec__tag">PÁG. 04</span>
+  </header>
+
+  <p>Tiempos reales, costos reales. La cifra de abajo incluye el alcance descrito en la sección 01 — sin sorpresas en la factura final.</p>
+
+  <div class="pricing">
+    <div class="pricing__row"><span>Construcción núcleo</span><b>$ [—]</b></div>
+    <div class="pricing__row"><span>Diseño + sistema visual</span><b>$ [—]</b></div>
+    <div class="pricing__row"><span>Integraciones de terceros</span><b>$ [—]</b></div>
+    <div class="pricing__row"><span>QA + release + documentación</span><b>$ [—]</b></div>
+    <div class="pricing__row total"><span>Total — MXN antes de IVA</span><b>$ [—]</b></div>
+  </div>
+
+  <h2 class="block">Forma de pago</h2>
+  <ul class="scope">
+    <li><span></span><div><b>40%</b> al firmar — abre proyecto y bloquea el equipo.</div></li>
+    <li><span></span><div><b>30%</b> al cierre de la semana 5 — entrega del núcleo construido.</div></li>
+    <li><span></span><div><b>30%</b> al release — versión vigente en producción.</div></li>
+  </ul>
+
+  <p style="margin-top:8mm;color:#6B6B72;font-size:10pt">Esta propuesta es válida durante 30 días naturales a partir de la fecha de emisión. Cualquier cambio de alcance se documenta, cotiza y aprueba antes de aplicarse.</p>
+
+  <div class="foot"><span>DRAFT · STUDIO</span><span class="center">P-026</span><span class="right">04 / 04</span></div>
+</section>
+
+</body>
+</html>

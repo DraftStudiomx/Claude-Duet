@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8" />
+<title>Draft Studio — Tarjeta de presentación · imprenta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  /* Tamaños finales con sangrado de 3 mm
+     Front/back: 85.6 × 53.98 mm (estándar)  +  3 mm bleed → 91.6 × 59.98 mm de impresión */
+  @page { size: 91.6mm 59.98mm; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; font-family: "Geist", system-ui, sans-serif; }
+
+  .stage {
+    background: #6B6B72;
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+    min-height: 100vh;
+  }
+  .card {
+    width: 91.6mm;
+    height: 59.98mm;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    page-break-after: always;
+  }
+  .bleed {
+    position: absolute;
+    inset: 3mm;          /* área final 85.6 × 53.98 */
+    border: 1px dashed rgba(43,65,229,0.5);
+    pointer-events: none;
+    z-index: 999;
+  }
+  .safety {
+    position: absolute;
+    inset: 6mm;
+    border: 1px dashed rgba(43,65,229,0.2);
+    pointer-events: none;
+    z-index: 999;
+  }
+  .card__inner {
+    position: absolute; inset: 0;
+    padding: 6mm;
+    display: grid;
+  }
+  .mono { font-family: "Geist Mono", ui-monospace, monospace; font-size: 7pt; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* ━━━ FRONT ━━━ */
+  .front { background: #0E0E12; color: #F1EEE5; }
+  .front .card__inner {
+    grid-template-rows: auto 1fr auto;
+  }
+  .front__top { display: flex; justify-content: space-between; color: #B9B5A8; }
+  .front__mid { display: grid; place-items: center; }
+  .front__mid svg { width: 22mm; height: 22mm; }
+  .front__bot { display: flex; justify-content: space-between; color: #B9B5A8; }
+
+  /* ━━━ BACK ━━━ */
+  .back { background: #F1EEE5; color: #0E0E12; }
+  .back .card__inner {
+    grid-template-rows: auto 1fr auto;
+  }
+  .back__name { font-weight: 500; font-size: 13pt; letter-spacing: -0.015em; line-height: 1.15; margin: 0; }
+  .back__role { font-family: "Geist Mono"; font-size: 7pt; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B72; margin: 3pt 0 0; }
+  .back__divider { height: 1px; background: #DAD6CB; margin: 4mm 0; }
+  .back__list { margin: 0; padding: 0; list-style: none; font-family: "Geist Mono"; font-size: 8pt; line-height: 1.7; color: #3A3A40; }
+  .back__list li span { color: #6B6B72; display: inline-block; width: 12px; }
+  .back__corner { position: absolute; inset: 4mm; pointer-events: none; }
+  .back__corner span { position: absolute; width: 5mm; height: 5mm; border-color: #B9B5A8; border-style: solid; }
+  .back__corner .tl { top:0; left:0; border-width: 1px 0 0 1px; }
+  .back__corner .tr { top:0; right:0; border-width: 1px 1px 0 0; }
+  .back__corner .bl { bottom:0; left:0; border-width: 0 0 1px 1px; }
+  .back__corner .br { bottom:0; right:0; border-width: 0 1px 1px 0; }
+
+  /* preview-only badges */
+  .label { font-family: "Geist Mono"; color: #F1EEE5; font-size: 8pt; letter-spacing: 0.06em; text-transform: uppercase; padding-bottom: 6px; }
+  .crop-marks { position:absolute; pointer-events:none; }
+  .crop { position: absolute; width: 4mm; height: 4mm; border-color: #F1EEE5; border-style: solid; opacity: 0.35; }
+  .crop.tl { top: -6mm; left: -6mm; border-width: 1px 0 0 1px; }
+  .crop.tr { top: -6mm; right: -6mm; border-width: 1px 1px 0 0; }
+  .crop.bl { bottom: -6mm; left: -6mm; border-width: 0 0 1px 1px; }
+  .crop.br { bottom: -6mm; right: -6mm; border-width: 0 1px 1px 0; }
+
+  @media print {
+    .stage { padding: 0; background: white; display: block; gap: 0; }
+    .label { display: none; }
+    .crop, .crop-marks { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+
+  <div>
+    <div class="label">01 — FRONT (85.6 × 53.98 mm + 3 mm bleed)</div>
+    <div class="card front">
+      <div class="crop-marks"><span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span></div>
+      <div class="bleed"></div>
+      <div class="safety"></div>
+      <div class="card__inner">
+        <div class="front__top mono">
+          <span>DS · 001</span>
+          <span>2026</span>
+        </div>
+        <div class="front__mid">
+          <svg viewBox="0 0 120 120">
+            <path d="M14 30V14H30M90 14H106V30M106 90V106H90M30 106H14V90" stroke="#F1EEE5" stroke-width="3.6" fill="none"/>
+            <path d="M38 35H65C77.7025 35 88 45.2975 88 58V62C88 74.7025 77.7025 85 65 85H38V35Z" stroke="#F1EEE5" stroke-width="3.8" fill="none"/>
+          </svg>
+        </div>
+        <div class="front__bot mono">
+          <span>DRAFT STUDIO</span>
+          <span>ES <i style="font-style:italic">LA</i> WEB</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="label">02 — BACK (datos del contacto)</div>
+    <div class="card back">
+      <div class="crop-marks"><span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span></div>
+      <div class="bleed"></div>
+      <div class="safety"></div>
+      <div class="back__corner">
+        <span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span>
+      </div>
+      <div class="card__inner">
+        <div>
+          <p class="back__name">Sergio Eduardo<br/>López Lázaro</p>
+          <p class="back__role">Fundador · Draft Studio</p>
+        </div>
+        <div style="align-self:end">
+          <div class="back__divider"></div>
+          <ul class="back__list">
+            <li><span>e</span>hey@draftstudio.mx</li>
+            <li><span>w</span>draftstudio.mx</li>
+            <li><span>t</span>+52 442 485 0730</li>
+          </ul>
+        </div>
+        <div class="mono" style="color:#6B6B72;display:flex;justify-content:space-between;margin-top:3mm;">
+          <span>● ACTIVO</span>
+          <span>LEÓN, GTO · MX</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

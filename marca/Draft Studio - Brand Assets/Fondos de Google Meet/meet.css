@@ -1,0 +1,179 @@
+/* ───────────────────────────────────────────────
+   Draft Studio — Fondos Google Meet
+   Sistema: Paper / Ink / Graphite + acento Cobalto
+─────────────────────────────────────────────── */
+:root{
+  --ink:#0E0E12;
+  --paper:#F1EEE5;
+  --paper200:#E4E0D3;
+  --graph:#6B6B72;
+  --graph300:#B9B5A8;
+  --cobalto:#2B41E5;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+html,body{ background:#1a1a1a; }
+
+/* Stage = lienzo exacto para Google Meet (16:9) */
+.stage{
+  position:relative;
+  width:1920px;
+  height:1080px;
+  overflow:hidden;
+  font-family:"Geist", system-ui, sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  --fg:var(--ink);
+  --sub:var(--graph);
+  --hair:var(--paper200);
+}
+
+/* ── Variantes de color ── */
+.stage.v-ink{
+  background:var(--ink);
+  color:var(--paper);
+  --fg:var(--paper);
+  --sub:var(--graph300);
+  --hair:#26262d;
+}
+.stage.v-mark{
+  background:var(--paper);
+}
+
+.mono{
+  font-family:"Geist Mono", ui-monospace, monospace;
+  text-transform:uppercase;
+  letter-spacing:.16em;
+  font-size:15px;
+  color:var(--sub);
+  font-weight:400;
+}
+
+/* ── Retícula de fondo muy sutil ── */
+.grid{
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(to right, currentColor 1px, transparent 1px),
+    linear-gradient(to bottom, currentColor 1px, transparent 1px);
+  background-size:80px 80px;
+  color:var(--fg);
+  opacity:.035;
+  pointer-events:none;
+}
+.v-ink .grid{ opacity:.05; }
+
+/* ── Marcas de esquina (corner brackets) ── */
+.cmark{
+  position:absolute;
+  width:64px; height:64px;
+  border:0 solid var(--fg);
+  opacity:.85;
+}
+.cmark.tl{ top:64px;  left:64px;  border-top-width:2px;  border-left-width:2px; }
+.cmark.tr{ top:64px;  right:64px; border-top-width:2px;  border-right-width:2px; }
+.cmark.bl{ bottom:64px;left:64px;  border-bottom-width:2px;border-left-width:2px; }
+.cmark.br{ bottom:64px;right:64px; border-bottom-width:2px;border-right-width:2px; }
+
+/* ── Cabecera mono superior, tenue ── */
+.topstrip{
+  position:absolute;
+  top:64px; left:50%; transform:translateX(-50%);
+  display:flex; gap:32px;
+  white-space:nowrap;
+  opacity:.55;
+}
+.topstrip .mono{ font-size:13px; letter-spacing:.34em; }
+.topstrip i{ font-style:normal; color:var(--cobalto); }
+
+/* ── Meta superior derecha ── */
+.meta-tr{
+  position:absolute;
+  top:120px; right:120px;
+  text-align:right;
+  display:flex; flex-direction:column; gap:6px;
+}
+.meta-tr .mono{ font-size:14px; }
+
+/* ── Anotación de medida, borde izquierdo ── */
+.measure{
+  position:absolute;
+  left:120px; top:50%; transform:translateY(-50%);
+  display:flex; align-items:center; gap:14px;
+}
+.measure__line{
+  width:0; height:300px;
+  border-left:1px dashed var(--cobalto);
+  opacity:.55;
+}
+.measure__tick{
+  position:absolute; left:120px; width:16px;
+  border-top:1px solid var(--cobalto); opacity:.55;
+}
+.measure .mono{
+  writing-mode:vertical-rl;
+  font-size:12px; letter-spacing:.3em;
+  color:var(--cobalto);
+}
+
+/* ── Bloque de marca, abajo izquierda ── */
+.brand{
+  position:absolute;
+  bottom:120px; left:120px;
+  display:flex; flex-direction:column; gap:20px;
+}
+.brand__lockup{ color:var(--fg); }
+.brand__lockup svg{ display:block; width:440px; height:auto; }
+.brand__tag{
+  display:flex; align-items:center; gap:14px;
+}
+.brand__tag .rl{
+  width:64px; height:0;
+  border-top:1.5px solid var(--cobalto);
+  position:relative;
+}
+.brand__tag .rl::before,
+.brand__tag .rl::after{
+  content:""; position:absolute; top:-4px; width:0; height:9px;
+  border-left:1.5px solid var(--cobalto);
+}
+.brand__tag .rl::before{ left:0; }
+.brand__tag .rl::after{ right:0; }
+.brand__tag .mono{ font-size:14px; color:var(--fg); opacity:.7; }
+
+/* ── Meta inferior derecha ── */
+.meta-br{
+  position:absolute;
+  bottom:120px; right:120px;
+  text-align:right;
+  display:flex; flex-direction:column; gap:8px;
+}
+.meta-br b{
+  font-family:"Geist", sans-serif;
+  font-weight:500; font-size:22px; letter-spacing:-.01em;
+  color:var(--fg); text-transform:none;
+}
+.meta-br .mono{ font-size:13px; }
+
+/* ── Watermark D gigante (variante v-mark) ── */
+.watermark{
+  position:absolute;
+  right:-120px; bottom:-160px;
+  width:880px; height:880px;
+  color:var(--ink);
+  opacity:.06;
+  pointer-events:none;
+  display:none;
+}
+.v-mark .watermark{ display:block; }
+.watermark svg{ width:100%; height:100%; display:block; }
+
+/* registro pequeño esquina superior izquierda */
+.reg{
+  position:absolute;
+  top:120px; left:120px;
+  display:flex; align-items:center; gap:12px;
+  color:var(--fg);
+}
+.reg svg{ display:block; opacity:.9; }
+.reg .mono{ font-size:13px; }
